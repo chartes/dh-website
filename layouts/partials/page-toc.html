@@ -13,26 +13,33 @@
   pas). Le style vit dans assets/scss/_toc.scss. Si la page compte moins de
   deux titres, le JS laisse le composant masqué.
 
+  Le panneau se déplie au survol du composant (ou à la prise de focus clavier) ;
+  le clic sur le bouton l'épingle ouvert (utile sans souris, ex. tactile), et
+  Échap le referme sans déplacer le pointeur (RGAA 7.1).
+
   Accessibilité :
   · <nav aria-label> distinct de la navigation principale (RGAA 12.6) ;
-  · le bouton expose l'état replié/déplié via aria-expanded + aria-controls ;
+  · le bouton n'a qu'une icône (3 barres, façon Notion) : son nom accessible
+    « Sommaire » est en .sr-only (jamais affiché), et l'état replié/déplié est
+    exposé via aria-expanded + aria-controls ;
   · aria-current="true" est posé sur l'entrée de la section en cours de
     lecture (scrollspy) ;
+  · aucun texte « Sommaire » n'est rendu visuellement ;
   · état initial replié (data-collapsed="true") et nav masqué (hidden) : le JS
-    ne le rend visible que s'il y a assez de titres, et corrige l'état
-    replié/déplié selon la largeur de l'écran. Sans JavaScript, aucun bouton
-    mort n'est servi.
+    ne le rend visible que s'il y a assez de titres. Sans JavaScript, aucun
+    bouton mort n'est servi.
 */}}
 {{ $levels := "h2" }}
 {{ if reflect.IsMap . }}{{ with .levels }}{{ $levels = . }}{{ end }}{{ end }}
 <nav class="page-toc" data-page-toc data-collapsed="true" data-page-toc-levels="{{ $levels }}" aria-label="Sommaire de la page" hidden>
+  {{/* Bouton icône seule : ☰ replié (ti-menu), ✕ déplié (ti-close) — le CSS
+       bascule l'icône selon data-collapsed. Le nom accessible reste « Sommaire ». */}}
   <button type="button" class="page-toc__toggle" data-page-toc-toggle aria-expanded="false" aria-controls="page-toc-panel">
-    <i class="ti-list-ol" aria-hidden="true"></i>
-    <span>Sommaire</span>
-    <i class="ti-angle-down page-toc__chevron" aria-hidden="true"></i>
+    <i class="ti-menu page-toc__icon page-toc__icon--menu" aria-hidden="true"></i>
+    <i class="ti-close page-toc__icon page-toc__icon--close" aria-hidden="true"></i>
+    <span class="sr-only">Sommaire</span>
   </button>
   <div class="page-toc__panel" id="page-toc-panel" data-page-toc-panel>
-    <p class="page-toc__title">Sommaire</p>
     <ul class="page-toc__list" data-page-toc-list></ul>
   </div>
 </nav>

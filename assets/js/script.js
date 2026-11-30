@@ -625,10 +625,8 @@
     stack.push({ level: level, ul: null, li: item, entry: entry });
   });
 
-  var wideQuery = window.matchMedia('(min-width: 1400px)');
   var reducedQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-  var preferenceKey = 'dh-website-page-toc-collapsed';
-  var userChanged = false;
+  var preferenceKey = 'dh-website-page-toc-pinned';
 
   function readStored() {
     try {
@@ -651,34 +649,76 @@
     toggle.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
   }
 
-  // ≥ 1400 px : panneau ouvert et ancré dans la marge droite ; plus étroit :
-  // replié, ouvert à la demande via le bouton flottant.
-  function defaultCollapsed() {
-    return !wideQuery.matches;
+  // Le panneau est replié par défaut et se déplie :
+  // · au survol du composant (hovering) ;
+  // · quand le focus clavier entre dans le composant (focusInside) ;
+  // · s'il est épinglé ouvert par un clic sur le bouton (pinned, persisté).
+  // Échap (dismissed) referme sans déplacer le pointeur — RGAA 7.1 — jusqu'à
+  // ce que le pointeur ou le focus quitte le composant.
+  var pinned = readStored() === 'true';
+  var hovering = false;
+  var focusInside = false;
+  var dismissed = false;
+  var leaveTimer = null;
+  // Le focus programmatique posé par Échap ne doit pas réinitialiser dismissed.
+  var suppressFocusReset = false;
+
+  function render() {
+    var open = !dismissed && (pinned || hovering || focusInside);
+    setCollapsed(!open);
   }
 
-  var stored = readStored();
-  setCollapsed(stored !== null ? stored === 'true' : defaultCollapsed());
-
-  toggle.addEventListener('click', function () {
-    var wasCollapsed = toc.dataset.collapsed === 'true';
-    setCollapsed(!wasCollapsed);
-    userChanged = true;
-    writeStored(wasCollapsed ? 'false' : 'true');
+  toc.addEventListener('mouseenter', function () {
+    hovering = true;
+    dismissed = false;
+    if (leaveTimer) {
+      window.clearTimeout(leaveTimer);
+      leaveTimer = null;
+    }
+    render();
   });
 
-  // Tant que l'utilisateur n'a pas choisi, l'état par défaut suit le point de
-  // rupture quand la fenêtre est redimensionnée.
-  function onWideChange() {
-    if (!userChanged) {
-      setCollapsed(defaultCollapsed());
+  // Petit délai avant de refermer : le temps de traverser l'espace entre le
+  // bouton et le panneau sans perdre le survol.
+  toc.addEventListener('mouseleave', function () {
+    hovering = false;
+    if (leaveTimer) {
+      window.clearTimeout(leaveTimer);
     }
-  }
-  if (wideQuery.addEventListener) {
-    wideQuery.addEventListener('change', onWideChange);
-  } else if (wideQuery.addListener) {
-    wideQuery.addListener(onWideChange); // Safari < 14
-  }
+    leaveTimer = window.setTimeout(function () {
+      leaveTimer = null;
+      // Tant que le focus clavier est dans le composant, on ne réarme pas :
+      // après Échap, le panneau reste fermé même si la souris sort.
+      if (!focusInside) {
+        dismissed = false;
+      }
+      render();
+    }, 150);
+  });
+
+  toc.addEventListener('focusin', function () {
+    focusInside = true;
+    if (!suppressFocusReset) {
+      dismissed = false;
+    }
+    render();
+  });
+
+  toc.addEventListener('focusout', function (event) {
+    if (!toc.contains(event.relatedTarget)) {
+      focusInside = false;
+      render();
+    }
+  });
+
+  // Clic sur le bouton : épingle / désépingle le panneau (persisté), pour les
+  // usages sans survol (tactile) et pour garder le panneau ouvert au clavier.
+  toggle.addEventListener('click', function () {
+    pinned = !pinned;
+    dismissed = false;
+    writeStored(pinned ? 'true' : 'false');
+    render();
+  });
 
   // Clic sur une entrée : défilement (désactivé si prefers-reduced-motion),
   // mise à jour de l'URL, puis focus sur la cible.
@@ -701,20 +741,22 @@
     }
     heading.focus({ preventScroll: true });
     updateActive();
-    // Écran étroit : le panneau se referme après la navigation.
-    if (!wideQuery.matches && toc.dataset.collapsed !== 'true') {
-      setCollapsed(true);
+  });
+
+  // Échap referme le panneau sans déplacer le pointeur (RGAA 7.1) et rend le
+  // focus au bouton. Le focusin déclenché par ce focus() programmatique est
+  // ignoré (suppressFocusReset) pour ne pas rouvrir immédiatement.
+  toc.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape' && toc.dataset.collapsed !== 'true') {
+      dismissed = true;
+      render();
+      suppressFocusReset = true;
+      toggle.focus();
+      suppressFocusReset = false;
     }
   });
 
-  // Échap referme le panneau et rend le focus au bouton (focus prisonnier sinon
-  // impossible à quitter au clavier une fois le panneau ouvert).
-  toc.addEventListener('keydown', function (event) {
-    if (event.key === 'Escape' && toc.dataset.collapsed !== 'true') {
-      setCollapsed(true);
-      toggle.focus();
-    }
-  });
+  render();
 
   // Scrollspy : l'entrée active est le dernier titre (quel que soit son niveau)
   // dont le haut a dépassé la limite sous le header fixe.

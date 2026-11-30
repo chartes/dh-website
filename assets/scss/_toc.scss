@@ -20,19 +20,34 @@
   top: 7.5rem; // 98 px de header + 22 px de marge
   right: 1rem;
   z-index: 1020; // sous le header fixe (1030) et le panneau hand-scroll (1030)
-  width: 17rem;
-  max-width: calc(100vw - 2rem);
   font-size: 0.875rem;
 
+  // Replié : la boîte ne couvre QUE le bouton visible (2,75 rem, ancré à droite).
+  // Sinon la boîte de 17 rem maintiendrait le hover dans la zone vide à gauche
+  // du bouton, même quand la souris n'est plus dessus.
+  &[data-collapsed='true'] {
+    width: auto;
+    max-width: calc(100vw - 2rem);
+  }
+
+  // Déplié : la boîte englobe le panneau (bouton au-dessus, à droite).
+  &[data-collapsed='false'] {
+    width: 17rem;
+    max-width: calc(100vw - 2rem);
+  }
+
+  // Bouton icône façon Notion : trois barres horizontales (ti-menu) à l'état
+  // replié, croix (ti-close) quand le panneau est ouvert. Le nom accessible
+  // « Sommaire » est en .sr-only dans le markup. Cible 44 px (2,75 rem).
   &__toggle {
     display: flex;
     align-items: center;
-    gap: 0.5rem;
-    width: 100%;
-    padding: 0.6rem 0.85rem;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    margin-left: auto; // bouton ancré à droite, au-dessus du panneau
+    padding: 0;
     color: $secondary-color; // #00445e sur blanc : 10,56:1
-    font-weight: 600;
-    text-align: left;
     background: $white;
     border: 1px solid $border-color;
     border-radius: 4px;
@@ -40,9 +55,18 @@
     cursor: pointer;
   }
 
-  &__chevron {
-    margin-left: auto;
-    transition: transform 0.2s ease;
+  &__icon {
+    font-size: 1.25rem;
+    line-height: 1;
+  }
+
+  // Bascule de l'icône selon l'état replié/déplié.
+  &[data-collapsed='true'] .page-toc__icon--close {
+    display: none;
+  }
+
+  &[data-collapsed='false'] .page-toc__icon--menu {
+    display: none;
   }
 
   &__panel {
@@ -60,20 +84,6 @@
   // ni visible ni atteignable au clavier (liens hors du parcours de tabulation).
   &[data-collapsed='true'] .page-toc__panel {
     display: none;
-  }
-
-  &[data-collapsed='false'] .page-toc__chevron {
-    transform: rotate(180deg);
-  }
-
-  &__title {
-    margin: 0 0 0.35rem;
-    padding: 0 1rem;
-    color: $text-color-light; // #6b6b6b sur blanc : 5,74:1
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
   }
 
   &__list {
@@ -128,10 +138,4 @@
 main h2[id],
 main h3[id] {
   scroll-margin-top: 7rem;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .page-toc__chevron {
-    transition: none;
-  }
 }

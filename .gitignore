@@ -1,5 +1,14 @@
 .DS_STORE
 .DS_Store
+.venv/
+venv/
+.uv-cache/
+__pycache__/
+
+# Fichiers de distribution et builds Python
+build/
+dist/
+*.egg-info/
 
 # Artefacts générés par un build Hugo local (le déploiement les régénère)
 /public/
