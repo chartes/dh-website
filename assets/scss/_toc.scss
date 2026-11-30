@@ -1,0 +1,137 @@
+// ---------------------------------------------------------------------
+// Sommaire flottant et repliable des pages longues (master, alumni).
+// Markup : layouts/partials/page-toc.html (un ou deux niveaux de titres,
+// cf. son attribut data-page-toc-levels).
+// Comportement : module « Page TOC » à la fin de assets/js/script.js.
+//
+// Le header (.header.fixed-top) est toujours visible et fait 98 px de haut :
+// le composant se cale sous lui, et les cibles d'ancre reçoivent un
+// scroll-margin-top équivalent pour ne pas être masquées au défilement.
+// ---------------------------------------------------------------------
+
+// Le partial pose `hidden` tant que le JS n'a pas validé l'affichage :
+// règle explicite, au cas où une règle du thème donnerait un display à .page-toc.
+.page-toc[hidden] {
+  display: none;
+}
+
+.page-toc {
+  position: fixed;
+  top: 7.5rem; // 98 px de header + 22 px de marge
+  right: 1rem;
+  z-index: 1020; // sous le header fixe (1030) et le panneau hand-scroll (1030)
+  width: 17rem;
+  max-width: calc(100vw - 2rem);
+  font-size: 0.875rem;
+
+  &__toggle {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    width: 100%;
+    padding: 0.6rem 0.85rem;
+    color: $secondary-color; // #00445e sur blanc : 10,56:1
+    font-weight: 600;
+    text-align: left;
+    background: $white;
+    border: 1px solid $border-color;
+    border-radius: 4px;
+    box-shadow: 0 0.25rem 1rem rgba(0, 0, 0, 0.15);
+    cursor: pointer;
+  }
+
+  &__chevron {
+    margin-left: auto;
+    transition: transform 0.2s ease;
+  }
+
+  &__panel {
+    max-height: calc(100vh - 11rem);
+    margin-top: 0.5rem;
+    padding: 0.75rem 0;
+    overflow-y: auto;
+    background: $white;
+    border: 1px solid $border-color;
+    border-radius: 4px;
+    box-shadow: 0 0.25rem 1rem rgba(0, 0, 0, 0.15);
+  }
+
+  // État replié : seul le bouton flotte. Le panneau en display:none n'est
+  // ni visible ni atteignable au clavier (liens hors du parcours de tabulation).
+  &[data-collapsed='true'] .page-toc__panel {
+    display: none;
+  }
+
+  &[data-collapsed='false'] .page-toc__chevron {
+    transform: rotate(180deg);
+  }
+
+  &__title {
+    margin: 0 0 0.35rem;
+    padding: 0 1rem;
+    color: $text-color-light; // #6b6b6b sur blanc : 5,74:1
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  &__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  // Sous-niveau (ex. promotions de la page alumni) : liste imbriquée dans le
+  // <li> du titre parent, créée par le JS uniquement s'il a des enfants.
+  &__sublist {
+    margin: 0 0 0 1rem;
+    padding: 0;
+    list-style: none;
+    border-left: 2px solid $border-color;
+  }
+
+  &__link {
+    display: block;
+    padding: 0.35rem 1rem;
+    color: $text-color;
+    border-left: 3px solid transparent;
+
+    &:hover {
+      color: $primary-color;
+    }
+
+    // Entrée active (scrollspy) : posée par le JS via aria-current="true".
+    &[aria-current='true'] {
+      color: $primary-color; // #bc052d sur blanc : 6,57:1
+      font-weight: 700;
+      background: $light;
+      border-left-color: $primary-color;
+    }
+
+    // Parent d'une entrée active de second niveau (classe posée par le JS) :
+    // signal visuel discret, sans voler le aria-current de l'entrée active.
+    &--ancestor {
+      color: $secondary-color; // #00445e sur blanc : 10,56:1
+      font-weight: 600;
+    }
+
+    // Second niveau : un peu plus compact.
+    &--level2 {
+      padding: 0.25rem 0.75rem 0.25rem 0.9rem;
+      font-size: 0.8125rem;
+    }
+  }
+}
+
+// Ancres vers un titre indexé : le header fixe (98 px) ne doit pas le recouvrir.
+main h2[id],
+main h3[id] {
+  scroll-margin-top: 7rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-toc__chevron {
+    transition: none;
+  }
+}

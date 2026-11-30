@@ -35,6 +35,8 @@ Ce fichier reprend la liste d'imports du thème à l'identique et ajoute
 
 @import 'hand-scroll';
 
+@import 'toc';
+
 // Override themes so elements are not uppercased by default
 .copyright p {
   text-transform: none;

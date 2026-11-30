@@ -1,0 +1,38 @@
+{{/*
+  Sommaire flottant et repliable (« table of contents ») d'une page longue.
+
+  Paramètres (dict) :
+  · `levels` — sélecteurs des titres à indexer, du niveau 1 au dernier,
+    séparés par des virgules. Défaut : "h2" (page master). La page alumni
+    passe "h2,h3.actus-year" pour ajouter les promotions en second niveau.
+  Appel simple (page master) : {{ partial "page-toc.html" . }}
+
+  La liste des entrées n'est PAS écrite ici : elle est construite côté client
+  à partir des titres du <main> par le module « Page TOC » de
+  assets/js/script.js (qui leur attribue aussi un id d'ancre s'ils n'en ont
+  pas). Le style vit dans assets/scss/_toc.scss. Si la page compte moins de
+  deux titres, le JS laisse le composant masqué.
+
+  Accessibilité :
+  · <nav aria-label> distinct de la navigation principale (RGAA 12.6) ;
+  · le bouton expose l'état replié/déplié via aria-expanded + aria-controls ;
+  · aria-current="true" est posé sur l'entrée de la section en cours de
+    lecture (scrollspy) ;
+  · état initial replié (data-collapsed="true") et nav masqué (hidden) : le JS
+    ne le rend visible que s'il y a assez de titres, et corrige l'état
+    replié/déplié selon la largeur de l'écran. Sans JavaScript, aucun bouton
+    mort n'est servi.
+*/}}
+{{ $levels := "h2" }}
+{{ if reflect.IsMap . }}{{ with .levels }}{{ $levels = . }}{{ end }}{{ end }}
+<nav class="page-toc" data-page-toc data-collapsed="true" data-page-toc-levels="{{ $levels }}" aria-label="Sommaire de la page" hidden>
+  <button type="button" class="page-toc__toggle" data-page-toc-toggle aria-expanded="false" aria-controls="page-toc-panel">
+    <i class="ti-list-ol" aria-hidden="true"></i>
+    <span>Sommaire</span>
+    <i class="ti-angle-down page-toc__chevron" aria-hidden="true"></i>
+  </button>
+  <div class="page-toc__panel" id="page-toc-panel" data-page-toc-panel>
+    <p class="page-toc__title">Sommaire</p>
+    <ul class="page-toc__list" data-page-toc-list></ul>
+  </div>
+</nav>

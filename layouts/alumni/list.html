@@ -13,6 +13,10 @@
      31 août 2027. Le classement est calculé à chaque déploiement du site. */}}
 {{ define "main" }}
 
+{{/* Sommaire flottant à deux niveaux : sections (h2) + promotions (h3.actus-year).
+     layouts/partials/page-toc.html + module « Page TOC » de assets/js/script.js. */}}
+{{ partial "page-toc.html" (dict "levels" "h2,h3.actus-year") }}
+
 {{ $data := index site.Data site.Language.Lang }}
 {{ $promotions := sort $data.alumni.promotions "annee" "desc" }}
 {{ $derniereSortie := now.Year }}

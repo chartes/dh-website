@@ -1,5 +1,9 @@
 {{ define "main" }}
 
+{{/* Sommaire flottant et repliable des titres <h2> de la page :
+     layouts/partials/page-toc.html + module « Page TOC » de assets/js/script.js. */}}
+{{ partial "page-toc.html" . }}
+
 <!-- hero -->
 <section class="hero-section overlay position-relative">
   {{/* Image d'ambiance du hero : décorative (l'alternative dupliquait le <h1>) — RGAA 1.2 */}}

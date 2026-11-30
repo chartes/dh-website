@@ -515,3 +515,243 @@
     startHandScroll();
   }
 })();
+
+// Page TOC — sommaire flottant et repliable des titres de la page, à un ou
+// plusieurs niveaux (attribut data-page-toc-levels du partial
+// layouts/partials/page-toc.html ; style dans assets/scss/_toc.scss).
+// Le composant n'existe que sur les pages qui incluent le partial ; sur les
+// autres, le module s'arrête immédiatement.
+(function () {
+  'use strict';
+
+  var toc = document.querySelector('[data-page-toc]');
+  if (!toc) {
+    return;
+  }
+
+  var toggle = toc.querySelector('[data-page-toc-toggle]');
+  var list = toc.querySelector('[data-page-toc-list]');
+  var main = document.querySelector('main');
+  if (!toggle || !list || !main) {
+    return;
+  }
+
+  // Niveaux de titres indexés, du niveau 1 au dernier (défaut : « h2 » seul).
+  // Ex. page alumni : « h2,h3.actus-year » ajoute les promotions en niveau 2.
+  var selectors = (toc.getAttribute('data-page-toc-levels') || 'h2')
+    .split(',')
+    .map(function (s) { return s.trim(); })
+    .filter(Boolean);
+
+  function levelOf(el) {
+    for (var i = 0; i < selectors.length; i += 1) {
+      if (el.matches(selectors[i])) {
+        return i + 1;
+      }
+    }
+    return selectors.length;
+  }
+
+  var nodes = Array.prototype.slice.call(main.querySelectorAll(selectors.join(',')));
+  // Un sommaire n'a de sens qu'avec au moins deux entrées : sinon le composant
+  // reste masqué (hidden posé dans le partial — aucun bouton mort sans JS).
+  if (nodes.length < 2) {
+    return;
+  }
+  toc.hidden = false;
+
+  // Slugification façon Hugo : accents retirés, non-alphanumérique → « - ».
+  function slugify(text) {
+    var slug = String(text)
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '') // accents combinants (U+0300–U+036F)
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-+|-+$/g, '');
+    return slug || 'section';
+  }
+
+  var entries = [];
+  var usedIds = {};
+
+  // Liste imbriquée construite avec une pile : chaque sommet est le dernier
+  // <li> ouvert à son niveau. Le sous-<ul> n'est créé que lorsqu'un titre de
+  // niveau inférieur se présente (pas de <ul> vide sous une section sans
+  // sous-niveau, ex. « Témoignages » sur la page alumni).
+  var stack = [{ level: 0, ul: list, li: null, entry: null }];
+
+  nodes.forEach(function (heading) {
+    if (!heading.id) {
+      var base = slugify(heading.textContent);
+      var id = base;
+      var n = 2;
+      while (usedIds[id] || document.getElementById(id)) {
+        id = base + '-' + n;
+        n += 1;
+      }
+      heading.id = id;
+    }
+    usedIds[heading.id] = true;
+    // Cible focusable par script uniquement (hors tabulation) : après un clic
+    // du sommaire, le focus est déplacé sur le titre pour que les lecteurs
+    // d'écran annoncent le changement de contexte.
+    heading.setAttribute('tabindex', '-1');
+
+    var rawLevel = levelOf(heading);
+    while (stack.length > 1 && stack[stack.length - 1].level >= rawLevel) {
+      stack.pop();
+    }
+    var parent = stack[stack.length - 1];
+    var level = Math.min(rawLevel, parent.level + 1);
+
+    var item = document.createElement('li');
+    item.className = 'page-toc__item';
+    var link = document.createElement('a');
+    link.className = 'page-toc__link page-toc__link--level' + level;
+    link.href = '#' + heading.id;
+    link.textContent = heading.textContent.replace(/\s+/g, ' ').trim();
+    link.setAttribute('data-page-toc-link', heading.id);
+    item.appendChild(link);
+
+    if (!parent.ul) {
+      parent.ul = document.createElement('ul');
+      parent.ul.className = 'page-toc__sublist';
+      parent.li.appendChild(parent.ul);
+    }
+    parent.ul.appendChild(item);
+
+    var entry = { heading: heading, link: link, level: level, parent: parent.entry };
+    entries.push(entry);
+    stack.push({ level: level, ul: null, li: item, entry: entry });
+  });
+
+  var wideQuery = window.matchMedia('(min-width: 1400px)');
+  var reducedQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var preferenceKey = 'dh-website-page-toc-collapsed';
+  var userChanged = false;
+
+  function readStored() {
+    try {
+      return window.localStorage.getItem(preferenceKey);
+    } catch (error) {
+      return null;
+    }
+  }
+
+  function writeStored(value) {
+    try {
+      window.localStorage.setItem(preferenceKey, value);
+    } catch (error) {
+      // Stockage indisponible (navigation privée…) : on garde l'état en mémoire.
+    }
+  }
+
+  function setCollapsed(collapsed) {
+    toc.dataset.collapsed = collapsed ? 'true' : 'false';
+    toggle.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+  }
+
+  // ≥ 1400 px : panneau ouvert et ancré dans la marge droite ; plus étroit :
+  // replié, ouvert à la demande via le bouton flottant.
+  function defaultCollapsed() {
+    return !wideQuery.matches;
+  }
+
+  var stored = readStored();
+  setCollapsed(stored !== null ? stored === 'true' : defaultCollapsed());
+
+  toggle.addEventListener('click', function () {
+    var wasCollapsed = toc.dataset.collapsed === 'true';
+    setCollapsed(!wasCollapsed);
+    userChanged = true;
+    writeStored(wasCollapsed ? 'false' : 'true');
+  });
+
+  // Tant que l'utilisateur n'a pas choisi, l'état par défaut suit le point de
+  // rupture quand la fenêtre est redimensionnée.
+  function onWideChange() {
+    if (!userChanged) {
+      setCollapsed(defaultCollapsed());
+    }
+  }
+  if (wideQuery.addEventListener) {
+    wideQuery.addEventListener('change', onWideChange);
+  } else if (wideQuery.addListener) {
+    wideQuery.addListener(onWideChange); // Safari < 14
+  }
+
+  // Clic sur une entrée : défilement (désactivé si prefers-reduced-motion),
+  // mise à jour de l'URL, puis focus sur la cible.
+  list.addEventListener('click', function (event) {
+    var target = event.target;
+    var link = target && target.closest ? target.closest('a[data-page-toc-link]') : null;
+    if (!link) {
+      return;
+    }
+    var heading = document.getElementById(link.getAttribute('data-page-toc-link'));
+    if (!heading) {
+      return;
+    }
+    event.preventDefault();
+    heading.scrollIntoView({ behavior: reducedQuery.matches ? 'auto' : 'smooth', block: 'start' });
+    try {
+      window.history.pushState(null, '', link.getAttribute('href'));
+    } catch (error) {
+      // pushState indisponible : le défilement a déjà eu lieu.
+    }
+    heading.focus({ preventScroll: true });
+    updateActive();
+    // Écran étroit : le panneau se referme après la navigation.
+    if (!wideQuery.matches && toc.dataset.collapsed !== 'true') {
+      setCollapsed(true);
+    }
+  });
+
+  // Échap referme le panneau et rend le focus au bouton (focus prisonnier sinon
+  // impossible à quitter au clavier une fois le panneau ouvert).
+  toc.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape' && toc.dataset.collapsed !== 'true') {
+      setCollapsed(true);
+      toggle.focus();
+    }
+  });
+
+  // Scrollspy : l'entrée active est le dernier titre (quel que soit son niveau)
+  // dont le haut a dépassé la limite sous le header fixe.
+  var header = document.querySelector('header');
+  var ticking = false;
+
+  function updateActive() {
+    ticking = false;
+    var limit = (header ? header.offsetHeight : 98) + 24;
+    var current = null;
+    for (var i = 0; i < entries.length; i += 1) {
+      if (entries[i].heading.getBoundingClientRect().top <= limit) {
+        current = entries[i];
+      } else {
+        break;
+      }
+    }
+    entries.forEach(function (entry) {
+      if (entry === current) {
+        entry.link.setAttribute('aria-current', 'true');
+      } else {
+        entry.link.removeAttribute('aria-current');
+      }
+      // Si l'entrée active est un sous-niveau, on le signale aussi sur le
+      // lien de son parent (classe visuelle ; aria-current reste unique).
+      entry.link.classList.toggle('page-toc__link--ancestor', !!current && entry === current.parent);
+    });
+  }
+
+  function requestUpdate() {
+    if (!ticking) {
+      ticking = true;
+      window.requestAnimationFrame(updateActive);
+    }
+  }
+
+  window.addEventListener('scroll', requestUpdate, { passive: true });
+  window.addEventListener('resize', requestUpdate);
+  updateActive();
+})();
