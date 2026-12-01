@@ -515,3 +515,285 @@
     startHandScroll();
   }
 })();
+
+// Page TOC — sommaire flottant et repliable des titres de la page, à un ou
+// plusieurs niveaux (attribut data-page-toc-levels du partial
+// layouts/partials/page-toc.html ; style dans assets/scss/_toc.scss).
+// Le composant n'existe que sur les pages qui incluent le partial ; sur les
+// autres, le module s'arrête immédiatement.
+(function () {
+  'use strict';
+
+  var toc = document.querySelector('[data-page-toc]');
+  if (!toc) {
+    return;
+  }
+
+  var toggle = toc.querySelector('[data-page-toc-toggle]');
+  var list = toc.querySelector('[data-page-toc-list]');
+  var main = document.querySelector('main');
+  if (!toggle || !list || !main) {
+    return;
+  }
+
+  // Niveaux de titres indexés, du niveau 1 au dernier (défaut : « h2 » seul).
+  // Ex. page alumni : « h2,h3.actus-year » ajoute les promotions en niveau 2.
+  var selectors = (toc.getAttribute('data-page-toc-levels') || 'h2')
+    .split(',')
+    .map(function (s) { return s.trim(); })
+    .filter(Boolean);
+
+  function levelOf(el) {
+    for (var i = 0; i < selectors.length; i += 1) {
+      if (el.matches(selectors[i])) {
+        return i + 1;
+      }
+    }
+    return selectors.length;
+  }
+
+  var nodes = Array.prototype.slice.call(main.querySelectorAll(selectors.join(',')));
+  // Un sommaire n'a de sens qu'avec au moins deux entrées : sinon le composant
+  // reste masqué (hidden posé dans le partial — aucun bouton mort sans JS).
+  if (nodes.length < 2) {
+    return;
+  }
+  toc.hidden = false;
+
+  // Slugification façon Hugo : accents retirés, non-alphanumérique → « - ».
+  function slugify(text) {
+    var slug = String(text)
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '') // accents combinants (U+0300–U+036F)
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-+|-+$/g, '');
+    return slug || 'section';
+  }
+
+  var entries = [];
+  var usedIds = {};
+
+  // Liste imbriquée construite avec une pile : chaque sommet est le dernier
+  // <li> ouvert à son niveau. Le sous-<ul> n'est créé que lorsqu'un titre de
+  // niveau inférieur se présente (pas de <ul> vide sous une section sans
+  // sous-niveau, ex. « Témoignages » sur la page alumni).
+  var stack = [{ level: 0, ul: list, li: null, entry: null }];
+
+  nodes.forEach(function (heading) {
+    if (!heading.id) {
+      var base = slugify(heading.textContent);
+      var id = base;
+      var n = 2;
+      while (usedIds[id] || document.getElementById(id)) {
+        id = base + '-' + n;
+        n += 1;
+      }
+      heading.id = id;
+    }
+    usedIds[heading.id] = true;
+    // Cible focusable par script uniquement (hors tabulation) : après un clic
+    // du sommaire, le focus est déplacé sur le titre pour que les lecteurs
+    // d'écran annoncent le changement de contexte.
+    heading.setAttribute('tabindex', '-1');
+
+    var rawLevel = levelOf(heading);
+    while (stack.length > 1 && stack[stack.length - 1].level >= rawLevel) {
+      stack.pop();
+    }
+    var parent = stack[stack.length - 1];
+    var level = Math.min(rawLevel, parent.level + 1);
+
+    var item = document.createElement('li');
+    item.className = 'page-toc__item';
+    var link = document.createElement('a');
+    link.className = 'page-toc__link page-toc__link--level' + level;
+    link.href = '#' + heading.id;
+    link.textContent = heading.textContent.replace(/\s+/g, ' ').trim();
+    link.setAttribute('data-page-toc-link', heading.id);
+    item.appendChild(link);
+
+    if (!parent.ul) {
+      parent.ul = document.createElement('ul');
+      parent.ul.className = 'page-toc__sublist';
+      parent.li.appendChild(parent.ul);
+    }
+    parent.ul.appendChild(item);
+
+    var entry = { heading: heading, link: link, level: level, parent: parent.entry };
+    entries.push(entry);
+    stack.push({ level: level, ul: null, li: item, entry: entry });
+  });
+
+  var reducedQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var preferenceKey = 'dh-website-page-toc-pinned';
+
+  function readStored() {
+    try {
+      return window.localStorage.getItem(preferenceKey);
+    } catch (error) {
+      return null;
+    }
+  }
+
+  function writeStored(value) {
+    try {
+      window.localStorage.setItem(preferenceKey, value);
+    } catch (error) {
+      // Stockage indisponible (navigation privée…) : on garde l'état en mémoire.
+    }
+  }
+
+  function setCollapsed(collapsed) {
+    toc.dataset.collapsed = collapsed ? 'true' : 'false';
+    toggle.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+  }
+
+  // Le panneau est replié par défaut et se déplie :
+  // · au survol du composant (hovering) ;
+  // · quand le focus clavier entre dans le composant (focusInside) ;
+  // · s'il est épinglé ouvert par un clic sur le bouton (pinned, persisté).
+  // Échap (dismissed) referme sans déplacer le pointeur — RGAA 7.1 — jusqu'à
+  // ce que le pointeur ou le focus quitte le composant.
+  var pinned = readStored() === 'true';
+  var hovering = false;
+  var focusInside = false;
+  var dismissed = false;
+  var leaveTimer = null;
+  // Le focus programmatique posé par Échap ne doit pas réinitialiser dismissed.
+  var suppressFocusReset = false;
+
+  function render() {
+    var open = !dismissed && (pinned || hovering || focusInside);
+    setCollapsed(!open);
+  }
+
+  toc.addEventListener('mouseenter', function () {
+    hovering = true;
+    dismissed = false;
+    if (leaveTimer) {
+      window.clearTimeout(leaveTimer);
+      leaveTimer = null;
+    }
+    render();
+  });
+
+  // Petit délai avant de refermer : le temps de traverser l'espace entre le
+  // bouton et le panneau sans perdre le survol.
+  toc.addEventListener('mouseleave', function () {
+    hovering = false;
+    if (leaveTimer) {
+      window.clearTimeout(leaveTimer);
+    }
+    leaveTimer = window.setTimeout(function () {
+      leaveTimer = null;
+      // Tant que le focus clavier est dans le composant, on ne réarme pas :
+      // après Échap, le panneau reste fermé même si la souris sort.
+      if (!focusInside) {
+        dismissed = false;
+      }
+      render();
+    }, 150);
+  });
+
+  toc.addEventListener('focusin', function () {
+    focusInside = true;
+    if (!suppressFocusReset) {
+      dismissed = false;
+    }
+    render();
+  });
+
+  toc.addEventListener('focusout', function (event) {
+    if (!toc.contains(event.relatedTarget)) {
+      focusInside = false;
+      render();
+    }
+  });
+
+  // Clic sur le bouton : épingle / désépingle le panneau (persisté), pour les
+  // usages sans survol (tactile) et pour garder le panneau ouvert au clavier.
+  toggle.addEventListener('click', function () {
+    pinned = !pinned;
+    dismissed = false;
+    writeStored(pinned ? 'true' : 'false');
+    render();
+  });
+
+  // Clic sur une entrée : défilement (désactivé si prefers-reduced-motion),
+  // mise à jour de l'URL, puis focus sur la cible.
+  list.addEventListener('click', function (event) {
+    var target = event.target;
+    var link = target && target.closest ? target.closest('a[data-page-toc-link]') : null;
+    if (!link) {
+      return;
+    }
+    var heading = document.getElementById(link.getAttribute('data-page-toc-link'));
+    if (!heading) {
+      return;
+    }
+    event.preventDefault();
+    heading.scrollIntoView({ behavior: reducedQuery.matches ? 'auto' : 'smooth', block: 'start' });
+    try {
+      window.history.pushState(null, '', link.getAttribute('href'));
+    } catch (error) {
+      // pushState indisponible : le défilement a déjà eu lieu.
+    }
+    heading.focus({ preventScroll: true });
+    updateActive();
+  });
+
+  // Échap referme le panneau sans déplacer le pointeur (RGAA 7.1) et rend le
+  // focus au bouton. Le focusin déclenché par ce focus() programmatique est
+  // ignoré (suppressFocusReset) pour ne pas rouvrir immédiatement.
+  toc.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape' && toc.dataset.collapsed !== 'true') {
+      dismissed = true;
+      render();
+      suppressFocusReset = true;
+      toggle.focus();
+      suppressFocusReset = false;
+    }
+  });
+
+  render();
+
+  // Scrollspy : l'entrée active est le dernier titre (quel que soit son niveau)
+  // dont le haut a dépassé la limite sous le header fixe.
+  var header = document.querySelector('header');
+  var ticking = false;
+
+  function updateActive() {
+    ticking = false;
+    var limit = (header ? header.offsetHeight : 98) + 24;
+    var current = null;
+    for (var i = 0; i < entries.length; i += 1) {
+      if (entries[i].heading.getBoundingClientRect().top <= limit) {
+        current = entries[i];
+      } else {
+        break;
+      }
+    }
+    entries.forEach(function (entry) {
+      if (entry === current) {
+        entry.link.setAttribute('aria-current', 'true');
+      } else {
+        entry.link.removeAttribute('aria-current');
+      }
+      // Si l'entrée active est un sous-niveau, on le signale aussi sur le
+      // lien de son parent (classe visuelle ; aria-current reste unique).
+      entry.link.classList.toggle('page-toc__link--ancestor', !!current && entry === current.parent);
+    });
+  }
+
+  function requestUpdate() {
+    if (!ticking) {
+      ticking = true;
+      window.requestAnimationFrame(updateActive);
+    }
+  }
+
+  window.addEventListener('scroll', requestUpdate, { passive: true });
+  window.addEventListener('resize', requestUpdate);
+  updateActive();
+})();
