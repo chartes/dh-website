@@ -6,7 +6,7 @@ description: "Du lundi 11 au vendredi 15 janvier 2027, à l’École nationale d
 category: "hackathon"
 acronym: "Hackathon SHS 2027"
 # Mise en avant dans le bloc « Actualités du master » de /master/.
-pin_master: true
+pin_master: false
 # Vignette de la carte sur /blog/, et aperçu du partage sur les réseaux sociaux :
 # bandeau 1200 × 630 tiré de l'affiche officielle de l'appel.
 image: "images/og/appel-hackathons-2027.jpg"

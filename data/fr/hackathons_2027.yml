@@ -1,0 +1,258 @@
+# Semaine de hackathons et de compétitions en IA pour les SHS, 11-15 janvier 2027.
+# Gabarit : layouts/shortcodes/hackathons-2027.html, appelé par
+# content/french/blog/hackathons-2027-projets.md.
+#
+# Images : static/images/blog/hackathons-2027/ (projets/ et logos/), préparées
+# depuis le dossier des porteurs : redimensionnées à 1200 px au plus, JPEG déjà
+# à la bonne taille optimisés sans perte (jpegtran), logos et captures en PNG
+# sans perte, photos lourdes en JPEG q90 4:4:4.
+#
+# `alt` des logos : « Logo de … », sigles développés (RGAA 1.1 / 6.1), comme le
+# bandeau de la page d'accueil (content/french/_index.md, `home_logos`).
+
+# ── Organisation et soutiens, en tête du billet ─────────────────────────────
+soutiens:
+  - label: "Organisation et accueil"
+    items:
+      - alt: "Logo de l’École nationale des chartes – PSL"
+        src: "images/Logo-chartes+PSL-coul_0.png"
+        url: "https://www.chartes.psl.eu/"
+
+  - label: "Avec le soutien de"
+    items:
+      - alt: "Logo du CultureLab, grand programme de recherche de l’Université PSL"
+        src: "images/blog/hackathons-2027/logos/culturelab-psl.png"
+        url: "https://culturelab.psl.eu/"
+      - alt: "Logo du projet SPHINX"
+        src: "images/blog/hackathons-2027/logos/sphinx.png"
+        url: "https://www.chartes.psl.eu/recherche/projets-de-recherche/sphinx-sciences-du-patrimoine-heritage-innovation-enjeux"
+      - alt: "Logo du Conseil européen de la recherche (ERC)"
+        src: "images/blog/hackathons-2027/logos/erc.png"
+        url: "https://erc.europa.eu/"
+      - alt: "Logo du Centre for Digital Humanities & Multilateralism du Geneva Graduate Institute"
+        src: "images/blog/hackathons-2027/logos/cdhm.png"
+        url: "https://www.graduateinstitute.ch/cdhm"
+      - alt: "Logo de DISTAM+ (UAR 2999)"
+        src: "images/blog/hackathons-2027/logos/distam.png"
+      - alt: "Logo de l’association CartaData"
+        src: "images/blog/hackathons-2027/logos/cartadata.png"
+        url: "https://www.chartes.psl.eu/vie-de-campus/vie-etudiante-et-associative/cartadata"
+      # Sponsor supplémentaire à venir : déposer le logo (PNG, 160 px de haut)
+      # dans static/images/blog/hackathons-2027/logos/ et décommenter :
+      # - alt: "Logo de …"
+      #   src: "images/blog/hackathons-2027/logos/….png"
+      #   url: "https://…"
+
+# ── Projets ─────────────────────────────────────────────────────────────────
+# Champs : `titre`, `porteurs` (noms séparés par des virgules, liés à leur fiche
+# s'ils en ont une), `projet` (ligne de financement, Markdown), `description`
+# (Markdown ; vide = « Présentation à venir »), `image`, `alt`, `credit`
+# (Markdown), `partenaires` (liste de logos).
+projets:
+  - titre: "Extraction automatique de lieux nommés symbolisés dans les cartes européennes à moyenne échelle, XVII-XVIIIe siècles"
+    porteurs: "Bertrand Dumenieu"
+    image: "images/blog/hackathons-2027/projets/01.jpg"
+    alt: "Extrait d’une carte ancienne à moyenne échelle, couverte de pictogrammes et de toponymes annotés"
+    description: |
+      Les cartes anciennes à moyenne échelle de l'époque moderne, comme celles de Cassini, figurent des milliers de lieux par des pictogrammes accompagnés de toponyme dont l'extraction permettrait d'alimenter de grandes bases de données géographiques historiques. Ce potentiel est toutefois peu exploité du fait de la volumétrie et de la complexité de ces cartes. Ce hackathon propose de travailler sur trois tâches : détecter et classer les pictogrammes, lire les toponymes, associer chaque toponyme à son pictogramme. Pour la détection, des modèles comme YOLO ou DETR ont déjà donné de bons résultats. La lecture des toponymes et leur association aux pictogrammes restent des défis ouverts. On pourra explorer deux pistes : les modèles vision-langage récents, plus performants en OCR et en raisonnement spatial, ou des chaînes de traitement qui enchaînent text spotting, OCR et couplage pictogramme-toponyme.
+    partenaires:
+      - { alt: "Logo de l’École des hautes études en sciences sociales (EHESS)", src: "images/blog/hackathons-2027/logos/ehess.png" }
+      - { alt: "Logo du Centre de recherches historiques (CRH)", src: "images/blog/hackathons-2027/logos/crh.png" }
+
+  - titre: "Contribuer à la valorisation du patrimoine aéronautique par la reconnaissance d’images"
+    image: "images/blog/hackathons-2027/projets/02.jpg"
+    alt: "Photographie ancienne d’un avion Blériot au sol, avec deux hommes à ses côtés"
+    credit: "Illustration : collections du musée de l’Air et de l’Espace"
+    description: |
+      L’objectif final est de réaliser l’identification automatique d’avions et de personnages dans un lot de photographies issues des collections du musée de l’Air et de l’Espace, les indexer en fonction des thésaurus et autorités utilisées par l’établissement et extraire et transcrire les inscriptions sur les aéronefs.
+
+      Il faudra donc utiliser un détecteur pour localiser l'objet/personnage générique ("avion" ou "personnage"), découper l'image, comparer l’image découpée aux images de référence trouvées en ligne par recherche de similarité visuelle, puis associer chaque image découpée au terme autorisé le plus pertinent du thésaurus du musée ("Blériot XI" ou "Louis Blériot"). Il est également demandé, sur les images découpées, de réaliser la transcription des inscriptions visibles sur les avions uniquement.
+    partenaires:
+      - { alt: "Logo du musée de l’Air et de l’Espace", src: "images/blog/hackathons-2027/logos/musee-air-espace.png" }
+
+  - titre: "Le monde diplomatique : itinéraires croisés des acteurs du multilatéralisme"
+    porteurs: "Florian Cafiero"
+    image: "images/blog/hackathons-2027/projets/03.png"
+    alt: "Capture d’écran de la base Minutes of Multilateralism : portraits et fiches de trois diplomates"
+    credit: "Illustration : projet Minutes of Multilateralism"
+    description: |
+      À partir des données du projet Minutes of Multilateralism (Société des Nations, ONU, UNESCO, Union interparlementaire, etc.), les étudiants chercheront à identifier les acteurs du multilatéralisme et à enrichir automatiquement leurs notices biographiques. En croisant différentes sources historiques et bases de connaissances, ils reconstitueront leurs trajectoires professionnelles et institutionnelles. L’objectif est de mieux comprendre la circulation des individus entre les organisations internationales au fil du temps.
+    partenaires:
+      - { alt: "Logo du Centre for Digital Humanities & Multilateralism du Geneva Graduate Institute", src: "images/blog/hackathons-2027/logos/cdhm.png" }
+      - { alt: "Logo du Laboratoire de recherche de l’EPITA (LRE)", src: "images/blog/hackathons-2027/logos/epita-lre.png" }
+
+  - titre: "Open Armorial"
+    porteurs: "Olivier Morin"
+    image: "images/blog/hackathons-2027/projets/04.jpg"
+    alt: "Planche de blasons gravés, numérotés, tirée de l’Armorial général de J.-B. Rietstap"
+    credit: "Illustration : JB Rietstap, *Armorial Général*, Pl. II"
+    description: |
+      - **Corpus :** l'Armorial général de J.-B. Rietstap et le Supplément de V. et H. Rolland, soit plus de 100 000 armoiries européennes décrites en blason abrégé.
+      - **Tâche :** convertir chaque blason en description structurée (champ, partition, émaux, meubles, timbre), normalisée en SKOS et reliée à l'ontologie DHO.
+      - **Enjeu :** une base interopérable, sourcée et réutilisable de l'héraldique européenne (qui devra plus tard être complémentée par une vérification critique des sources).
+    partenaires:
+      - { alt: "Logo du Centre national de la recherche scientifique (CNRS)", src: "images/blog/hackathons-2027/logos/cnrs.png" }
+      - { alt: "Logo de l’École des hautes études en sciences sociales (EHESS)", src: "images/blog/hackathons-2027/logos/ehess.png" }
+      - { alt: "Logo de l’École normale supérieure – PSL", src: "images/blog/hackathons-2027/logos/ens-psl.png" }
+      - { alt: "Logo du Département d’études cognitives de l’École normale supérieure", src: "images/blog/hackathons-2027/logos/ens-dec.png" }
+      - { alt: "Logo de l’Institut Jean-Nicod", src: "images/blog/hackathons-2027/logos/institut-jean-nicod.png" }
+
+  - titre: "InfoVoxTracker II : comparer les 4 chaînes d'info en continu françaises"
+    image: "images/blog/hackathons-2027/projets/05.jpg"
+    alt: "Deux écrans de télévision diffusant des chaînes d’information en continu"
+    description: |
+      InfoVoxTracker est une base de données compilant les prises de paroles des invités ou des personnalités publiques sur les 4 chaînes françaises d'information en continu.
+
+      Peut-on mettre BFMTV et CNEWS dans le même sac ? FranceInfo s'est-il CNEWSisé ?
+
+      En s'appuyant sur les données existantes et les enregistrements fournis, le défi consiste à mettre en place une méthodologie permettant de mettre en valeur les divergences ou, au contraire, les convergences entre CNEWS, BFMTV, FranceInfo et LCI dans les sujets traités, le vocabulaire utilisé, la sémantique ou la tonalité des propos tenus à l'antenne.
+    partenaires:
+      - { alt: "Logo d’InfoVox Tracker", src: "images/blog/hackathons-2027/logos/infovox-tracker.png" }
+
+  - titre: "Modéliser l'amour dans un corpus littéraire médiéval"
+    porteurs: "Jean-Baptiste Camps"
+    image: "images/blog/hackathons-2027/projets/06.jpg"
+    alt: "Lettrine enluminée : Lancelot et Guenièvre à la fenêtre d’une tour"
+    credit: "Illustration : Paris, BnF, fr. 344, Lancelot et Guenièvre (13th c.)"
+    description: |
+      Sur la base d'un corpus de manuscrits numérisés et déjà passés par une phase d'HTR (avec le modèle [MEDUSA](https://enc.hal.science/hal-05744493/)), il s'agira de proposer une étude de réplication/amélioration de ce qui a été fait dans cet article: Jean-Baptiste Camps, Nicolas Baumard, Pierre-Carl Langlais, Olivier Morin, Thibault Clérice, Jade Norindr, [_Make Love or War? Monitoring the Thematic Evolution of Medieval French Narratives_](https://ceur-ws.org/Vol-3558/paper8175.pdf), CHR 2023.
+
+      Autrement dit, il s'agit de modéliser la présence de thèmes (e.g. l'amour) et leur évolution dans le temps. Cela impliquera une série de tâches, telles:
+
+      1. Postcorrection et/ou évaluation de la qualité HTR
+      2. Normalisation (résolution des abréviations, éventuelle lemmatisation, …)
+      3. Modélisation des thèmes et/ou des champs lexicaux et de leur évolution dans le temps
+      4. Toute autre étape ultérieure qui vous semblerait nécessaire ou utile.
+      5. \[BONUS\] Le _nec plus ultra_ serait de proposer une modélisation multilingue, qui prenne en compte à la fois le français et l'occitan.
+
+      La _baseline_ à battre est la version de l'article, donc une HTR faite avec Kraken/CATMUS, sans postcorrection ni lemmatisation, et avec un modèle de plongement de mots et documents `doc2vec`. Rafraîchir la procédure à un état de l'art 2027 serait donc une première étape.
+
+      Les données et scripts de l'article original sont par ailleurs disponibles (<https://doi.org/10.5281/zenodo.10011791>), et la sortie HTR du dernier modèle MÉDUSA sera fournie.
+    partenaires:
+      - { alt: "Logo de l’École nationale des chartes – PSL", src: "images/blog/hackathons-2027/logos/enc-psl.png" }
+      - { alt: "Logo du CultureLab, grand programme de recherche de l’Université PSL", src: "images/blog/hackathons-2027/logos/culturelab-psl.png" }
+      - { alt: "Logo du Conseil européen de la recherche (ERC)", src: "images/blog/hackathons-2027/logos/erc-ue.png" }
+      - { alt: "Logo du projet ERC LostMA", src: "images/blog/hackathons-2027/logos/lostma.png" }
+
+  - titre: "Restitution générative, automatisation et recherche sémantique sur le corpus 3D de l'Armenian Cultural Heritage Institute"
+    porteurs: "Hule Kechichian"
+    image: "images/blog/hackathons-2027/projets/07.jpg"
+    alt: "Visuel tiré du modèle 3D d’une église arménienne en pierre, aux arcs et fenêtres colorisés"
+    credit: "Illustration : Visual based on the 3D model of Saint Hovhannes Church in Sisian, © Armenian Cultural Heritage Institute"
+    description: |
+      Les modèles 3D de l'Armenian Cultural Heritage Institute, issus de relevés photogrammétriques et lasergrammétriques, sont le terrain de jeu de trois défis: proposer des hypothèses traçables de restitution de la fresque d'Odigitria du monastère arménien de Harichavank (1231, conservée à environ 35 %), concevoir un agent automatisant le traitement des modèles, et rendre le corpus interrogeable par la forme, le motif ou la description textuelle (featuring le projet MESROP @ Calfa).
+    partenaires:
+      - { alt: "Logo de l’Armenian Cultural Heritage Institute (ACHI)", src: "images/blog/hackathons-2027/logos/achi.png" }
+
+  - titre: "Enrichir la bibliothèque Savoirs par IA"
+    porteurs: "Simon Talaga, Chloé Ragazzoli, Carmen Brando, Christian Jacob"
+    image: "images/blog/hackathons-2027/projets/08.png"
+    alt: "Graphe radial reliant les articles de la bibliothèque numérique Savoirs"
+    credit: "Illustration : Wahid Mendil, Simon Talaga, projet Savoirs"
+    # Liens demandés par les porteurs : conservés dans le texte.
+    description: |
+      [Savoirs](https://savoirs.app/) est une [bibliothèque numérique](https://savoirs.app/fr/articles) proposant des [parcours de lecture](https://savoirs.info/Algos.html) réflexifs et heuristiques dans un corpus de textes d’histoire et d’anthropologie des sciences et des savoirs. Ce projet de hackathon vise à enrichir son corpus en sélectionnant, parmi plus de 3 000 articles OpenEdition, ceux qui correspondent à sa ligne éditoriale, grâce au topic modeling et à un modèle de décision. Les étudiants adapteront ensuite la chaîne d'indexation conceptuelle ([thésaurus SKOS](https://savoirs.info/Thésaurus.html)) à un modèle open weights, et pourront l'étendre aux localisations spatio-temporelles.
+
+      Pour plus d’informations sur le projet Savoirs : <https://savoirs.info>
+    partenaires:
+      - { alt: "Logo de l’École des hautes études en sciences sociales (EHESS)", src: "images/blog/hackathons-2027/logos/ehess.png" }
+      - { alt: "Logo du laboratoire ANHIMA (Anthropologie et histoire des mondes antiques)", src: "images/blog/hackathons-2027/logos/anhima.png" }
+      - { alt: "Logo de la Plateforme géomatique de l’EHESS", src: "images/blog/hackathons-2027/logos/pghn.png" }
+      - { alt: "Logo d’OpenEdition", src: "images/blog/hackathons-2027/logos/openedition.png" }
+      - { alt: "Logo de Savoirs", src: "images/blog/hackathons-2027/logos/savoirs.png" }
+
+  - titre: "Partir en vacances avec les écoliers berbères d’Azrou (Maroc) entre 1931 et 1936 : isoler et documenter les dessins des écoliers"
+    porteurs: "Emilie Groshens"
+    image: "images/blog/hackathons-2027/projets/09.jpg"
+    alt: "Dessin d’un coq au crayon sur une page de cahier d’écolier, entouré de notes manuscrites"
+    credit: "Illustration : Assou ou Herrouch (1927/1935). Fonds Roux-Alkunki - ROAK-25-086-02-01 - page 45 - Cahier de Assou ou Herrouch. <https://doi.org/10.34847/NKL.CFFAPL89>"
+    description: |
+      Sur leurs cahiers de vacances, à la demande de leur maître le linguiste Arsène Roux (1893-1971), les écoliers d’Azrou ont raconté en langue berbère la vie de leur village. Ils l’ont dessinée quand les mots leur manquaient. L’objectif est de repérer ces dessins, de les isoler et de les décrire dans leur contexte pour permettre leur découverte et leur analyse. En collaboration avec la Maison de l’oralité (Maroc), l’ambition est de partager avec les populations du Moyen Atlas les motifs de ces enfants du début du XXème siècle.
+    partenaires:
+      - { alt: "Logo de l’Institut de recherches et d’études sur les mondes arabes et musulmans (IREMAM)", src: "images/blog/hackathons-2027/logos/iremam.png" }
+      - { alt: "Logo de l’Institut français d’islamologie", src: "images/blog/hackathons-2027/logos/ifi.png" }
+      - { alt: "Logo de la Maison de l’oralité", src: "images/blog/hackathons-2027/logos/maison-oralite.png" }
+      - { alt: "Logos de la Maison méditerranéenne des sciences de l’homme (MMSH), d’Aix-Marseille Université et du CNRS", src: "images/blog/hackathons-2027/logos/mmsh.png" }
+
+  - titre: "Books within books - Détecter les objets écrits dans les miniatures médiévales"
+    porteurs: "Dominique Stutzmann"
+    image: "images/blog/hackathons-2027/projets/10.jpg"
+    alt: "Miniature de David composant le psautier ; les livres détectés par les modèles sont encadrés en couleur"
+    credit: "Illustration : Paris, BnF, latin 1364, fol. 164v (Heures à usage de Tournai, France du Nord, fin du XIVe s.) - David composant le psautier ([source : Gallica](https://gallica.bnf.fr/ark:/12148/btv1b10024823v/f340)). Livres annotés par modèles YOLO et SAM."
+    description: |
+      Détecter et classer automatiquement les objets écrits (codex, rouleaux, banderoles, tituli, etc., 8 classes issues de BASIRA) dans plus de 6 700 miniatures de 700 manuscrits médiévaux, pour une histoire visuelle du livre à grande échelle.
+
+      Défi principal : battre une baseline YOLO récente sur un test caché (mAP50-95 par classe). Deux défis optionnels: la segmentation des objets (baseline YOLO + SAM) et la chasse aux objets oubliés dans la vérité-terrain, récompensée par un prix.
+
+      Les données sont prêtes à l'emploi (images, étiquettes YOLO et COCO, découpage, poids, script d'évaluation). On attend en retour des prédictions, du code reproductible, une note méthodologique et une présentation.
+    partenaires:
+      - { alt: "Logo de Biblissima+, observatoire des cultures écrites de l’argile à l’imprimé", src: "images/blog/hackathons-2027/logos/biblissima.png" }
+      - { alt: "Logo de l’Institut de recherche et d’histoire des textes (IRHT-CNRS)", src: "images/blog/hackathons-2027/logos/irht.png" }
+      - { alt: "Logo du Centre national de la recherche scientifique (CNRS)", src: "images/blog/hackathons-2027/logos/cnrs.png" }
+
+  - titre: "« Nous devons donner aux inspections toutes les chances de réussir » : chronologie des discours concernant l'intervention de 2003 en Irak (France, USA, Israël)"
+    image: "images/blog/hackathons-2027/projets/11.jpg"
+    alt: "Affiche du projet OSS, Organiser la surprise stratégique : silhouettes d’avions de chasse sur fond rouge"
+    description: |
+      Justifiée par la présence fantasmée d'armes de destruction massive, l'intervention américaine de 2003 en Irak a durablement chamboulé la région. Dans le cadre du projet OSS, l'équipe propose, à partir d'archives variées (presse, débats parlementaires, discours officiels, rapports...), de tenter de reconstituer la naissance, la vie et la mort de cet "échec" de renseignement.
+    partenaires:
+      - { alt: "Logo de l’Université Paris-Panthéon-Assas", src: "images/blog/hackathons-2027/logos/paris-pantheon-assas.png" }
+      - { alt: "Logo de la faculté des Lettres de Sorbonne Université", src: "images/blog/hackathons-2027/logos/lettres-sorbonne.png" }
+      - { alt: "Logo du projet OSS, Organiser la surprise stratégique", src: "images/blog/hackathons-2027/logos/oss.png" }
+
+  - titre: "Manuscrits en réseau : explorer le patrimoine médiéval danois"
+    porteurs: "Paola Peratello"
+    projet: "Projet ANR-23-CPJ1-0118-01 (2024-2028) [Digital Approaches to the Survival and Loss of Old Norse Romances](https://www.chartes.psl.eu/recherche/centre-jean-mabillon/projets-de-recherche/digital-approaches-survival-and-loss-old-norse-romances)"
+    image: "images/blog/hackathons-2027/projets/12.jpg"
+    alt: "Page d’un manuscrit médiéval danois copié sur une colonne, avec une initiale rouge"
+    credit: "Illustration : København, Den Arnamagnæanske Samling, AM 191 fol, f. 58v, © Photo Suzanne Reitz"
+    description: |
+      - **Corpus :** Environ 120 manuscrits médiévaux danois (avant 1550), issus de la collection arnamagnéenne de handrit.is et des catalogues de la Bibliothèque royale de Copenhague.
+      - **Tâches envisagées :** Extraction et normalisation des métadonnées, structuration des données et construction d'un réseau reliant les manuscrits à leurs catégories de contenu, suivi d'une analyse de réseau.
+      - **Objectifs scientifiques :** Étudier les liens entre format matériel et contenu textuel des manuscrits, en tenant compte de leur date et de leur matériau, et évaluer le potentiel des métadonnées de catalogue pour l'étude des pratiques médiévales.
+    partenaires:
+      - { alt: "Logo de l’École nationale des chartes – PSL", src: "images/blog/hackathons-2027/logos/enc-psl.png" }
+      - { alt: "Logo de l’Agence nationale de la recherche (ANR)", src: "images/blog/hackathons-2027/logos/anr.png" }
+
+  - titre: "Des référentiels pour favoriser l’usage de l’IA dans la fouille des catalogues monétaires"
+    porteurs: "Katherine Gruel"
+    image: "images/blog/hackathons-2027/projets/13.jpg"
+    alt: "Amas de monnaies gauloises en argent issues d’un trésor"
+    credit: "Illustration : Trésor monétaire armoricain coriosolite- unelles, AOROC K. Gruel"
+    description: |
+      Nous élaborons un thésaurus typologique et territorial des monnaies gauloises (OCThe) afin d’uniformiser les métadonnées, associées à une base de données MSQL, CELTClic. Pour assimiler la documentation ancienne, abondante mais dispersée, nous testons la récupération des données et des références qui y sont associées grâce à des IA génératives.
+    partenaires:
+      - { alt: "Logo d’Archéosciences Bordeaux", src: "images/blog/hackathons-2027/logos/archeosciences-bordeaux.png" }
+      - { alt: "Logo du laboratoire AOROC (Archéologie et philologie d’Orient et d’Occident), CNRS et PSL", src: "images/blog/hackathons-2027/logos/aoroc.png" }
+
+  - titre: "De petits plats dans les grands : les voyages d'étude dans les itinéraires des boursières et boursiers Rockefeller 1914-1970"
+    porteurs: "Pierre-Yves Saunier"
+    image: "images/blog/hackathons-2027/projets/14.jpg"
+    alt: "Fiche dactylographiée retraçant les voyages d’un boursier de la Fondation Rockefeller"
+    description: |
+      À partir de fiches synthétiques concernant des bourses internationales distribuées entre 1914 et 1970, nous voulons étudier les circuits des petits voyages d'observation et de réseautage réalisés par leurs récipiendaires. Pour cela, nous avons besoin de repérer et extraire les entités nommées de lieu, de personne et d'institution pour ces visites.
+    partenaires:
+      - { alt: "Logo du Centre national de la recherche scientifique (CNRS)", src: "images/blog/hackathons-2027/logos/cnrs.png" }
+      - { alt: "Logo de l’Institut de hautes études internationales et du développement de Genève", src: "images/blog/hackathons-2027/logos/graduate-institute.png" }
+      - { alt: "Logo du Fonds national suisse de la recherche scientifique", src: "images/blog/hackathons-2027/logos/fns.png" }
+      - { alt: "Logo de l’Université de Genève", src: "images/blog/hackathons-2027/logos/unige.png" }
+      - { alt: "Logo de l’Université de Lausanne", src: "images/blog/hackathons-2027/logos/unil.png" }
+      - { alt: "Logo de l’Université Laval", src: "images/blog/hackathons-2027/logos/ulaval.png" }
+      - { alt: "Logo du Rockefeller Archive Center", src: "images/blog/hackathons-2027/logos/rockefeller-archive-center.png" }
+      - { alt: "Logo de l’Université de Zurich", src: "images/blog/hackathons-2027/logos/uzh.png" }
+
+  - titre: "Diversity on the Stage : cartographier les discours sur la diversité et l’inclusion"
+    porteurs: "Alice Audrezet"
+    image: "images/blog/hackathons-2027/projets/15.jpg"
+    alt: "Capture d’écran d’une publication Instagram consacrée à des créateurs de mode"
+    description: |
+      À partir d’un corpus d’articles de presse et de discussions sur les réseaux sociaux (Instagram, TikTok), ce projet vise à explorer les discours sur la diversité et l’inclusion autour des Fashion Weeks. Grâce aux méthodes de traitement automatique du langage, il s’agira d’identifier et de cartographier les thèmes et les associations sémantiques liés à ces deux notions.
+
+      L’analyse adoptera une perspective comparative, soit géographique (Paris, Milan, Londres et New York), soit temporelle (Paris, 2019–2026)
+    partenaires:
+      - { alt: "Logo de l’Institut français de la mode (IFM)", src: "images/blog/hackathons-2027/logos/ifm.png" }
+
+  # Projet incomplet : description, illustration et logos à compléter.
+  - titre: "Structures des réseaux de personnages chez Balzac"
+    porteurs: "Maria Kirbasova, Denise Atzori, Thierry Poibeau"
+    description: ""

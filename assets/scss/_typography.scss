@@ -4018,3 +4018,266 @@ a.person-name-link {
 
   .hackathon-card__cta { text-decoration: none; }
 }
+
+/* — Billet « Seize projets pour la semaine de hackathons 2027 » —
+   Gabarit : layouts/shortcodes/hackathons-2027.html ; données :
+   data/fr/hackathons_2027.yml. Rien n'est encadré : bandeau de logos repris de
+   la page d'accueil, chiffres traités en simple effet de police, fiches projets
+   séparées par un filet, illustration et texte côte à côte (alternés) à partir
+   de 768 px, empilés en dessous. Imbrication sous `.actu-single__content`
+   pour passer devant `.content *` et `.content ul li` du thème (cf. plus haut).
+
+   Contrastes (RGAA 3.2) : $secondary-color sur blanc 10,44:1 ;
+   $primary-color 6,55:1 ; $text-color-light 5,33:1. */
+.actu-single__content {
+
+  /* Bandeau organisation + soutiens, juste sous le chapeau. Les règles
+     `.home-logos-group` (page d'accueil) font l'essentiel ; on neutralise les
+     puces, retraits et marges que `.content` impose aux <li>, <img> et <p>. */
+  .hk27-soutiens {
+    margin: 2rem 0 2.25rem;
+    padding: 1.75rem 0 0.25rem;
+    border-top: 1px solid $border-color;
+    border-bottom: 1px solid $border-color;
+
+    * { margin-bottom: 0; }
+
+    .home-logos-group { margin-bottom: 1.6rem; }
+    .home-logos-group__label { margin-bottom: 1rem; }
+
+    li {
+      padding-left: 0;
+      margin-bottom: 0;
+      &::before { content: none; }
+    }
+
+    .home-logos-group__row { gap: 1.25rem 1.6rem; }
+
+    .home-logos-group__img {
+      height: 44px !important;
+      max-width: 160px !important;
+      opacity: 1;
+      margin: 0;
+      border-radius: 0;
+      box-shadow: none;
+    }
+
+    /* L'organisateur, seul sur sa ligne, est un peu plus présent. */
+    .home-logos-group:first-child .home-logos-group__img {
+      height: 64px !important;
+      max-width: 320px !important;
+      opacity: 1;
+    }
+  }
+
+  /* Chiffres clés : une ligne de nombres en police de titre, sans fond ni
+     cadre. Liste (RGAA 9.3) : chaque élément se lit « 42 propositions reçues ». */
+  .hk27-chiffres {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1.25rem 1.5rem;
+    padding: 0;
+    margin: 0 0 2rem;
+
+    li {
+      padding-left: 0;
+      margin: 0;
+      line-height: 1.2;
+      &::before { content: none; }
+    }
+
+    strong {
+      display: block;
+      font-family: $secondary-font;
+      font-size: 2.6rem;
+      font-weight: 700;
+      line-height: 1;
+      color: $secondary-color;
+      margin-bottom: 0.3rem;
+    }
+
+    span {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: $text-color-light;
+    }
+
+    @include mobile {
+      justify-content: flex-start;
+      li { flex: 0 0 calc(50% - 0.75rem); }
+      strong { font-size: 2.1rem; }
+    }
+  }
+
+  /* Sommaire des projets : liste numérotée ordinaire, sur deux colonnes à
+     partir de 768 px. */
+  .hk27-sommaire {
+    columns: 2 18rem;
+    column-gap: 2.5rem;
+    padding-left: 1.4rem;
+    margin: 0.5rem 0 2rem;
+
+    /* Le thème retire les numéros des <ol> : on les rend. */
+    li {
+      list-style: decimal-leading-zero outside;
+      break-inside: avoid;
+      margin-bottom: 0.45rem;
+      font-size: 0.92rem;
+      line-height: 1.45;
+
+      &::marker { color: $primary-color; font-weight: 700; }
+    }
+
+    p { display: inline; margin: 0; }
+
+    a {
+      color: $secondary-color;
+      text-decoration: none;
+      &:hover, &:focus { color: $primary-color; text-decoration: underline; }
+    }
+  }
+
+  /* Fiches projets. */
+  .hk27-projet {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 1rem 2.25rem;
+    align-items: start;
+    padding: 2.25rem 0;
+    margin: 0;
+    border-top: 1px solid $border-color;
+    scroll-margin-top: 6rem;
+
+    /* `.content *` (thème) ajoute 20 px sous chaque bloc : la fiche gère
+       seule ses espacements. */
+    > *,
+    .hk27-projet__texte > :last-child { margin-bottom: 0; }
+
+    /* Alternance illustration à gauche / à droite. */
+    &:nth-child(even) {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      .hk27-projet__figure { order: 2; }
+    }
+
+    &--sans-image,
+    &--sans-image:nth-child(even) { grid-template-columns: minmax(0, 1fr); }
+
+    @include tablet {
+      &,
+      &:nth-child(even) { grid-template-columns: minmax(0, 1fr); }
+      &:nth-child(even) .hk27-projet__figure { order: 0; }
+    }
+  }
+
+  .hk27-projet__figure {
+    margin: 0.35rem 0 0;
+  }
+
+  /* Illustration entière, jamais recadrée : les visuels très hauts (pages
+     de manuscrit, captures d'écran) sont plafonnés en hauteur et centrés. */
+  .hk27-projet__img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 26rem;
+    object-fit: contain;
+    margin: 0 auto;
+    border-radius: 4px;
+    box-shadow: none;
+
+    @include tablet { max-height: 20rem; }
+  }
+
+  .hk27-projet__credit {
+    font-size: 0.75rem;
+    line-height: 1.5;
+    color: $text-color-light;
+    margin: 0.6rem 0 0;
+    text-align: center;
+
+    p { margin: 0; display: inline; }
+    a { color: inherit; }
+  }
+
+  .hk27-projet__num {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: $primary-color;
+    margin: 0 0 0.35rem;
+  }
+
+  h4.hk27-projet__titre {
+    font-family: $secondary-font;
+    font-size: 1.35rem;
+    line-height: 1.3;
+    color: $secondary-color;
+    margin: 0 0 0.6rem;
+
+    p { margin: 0; display: inline; }
+  }
+
+  .hk27-projet__porteurs {
+    font-size: 0.88rem;
+    font-style: italic;
+    color: $text-color-light;
+    margin: 0 0 0.35rem;
+
+    p { margin: 0; display: inline; }
+  }
+
+  .hk27-projet__description {
+    margin-top: 1rem;
+    font-size: 0.95rem;
+
+    > :last-child { margin-bottom: 0; }
+
+    p, li { margin-bottom: 0.7rem; }
+    ul, ol { margin-bottom: 0.9rem; }
+    ol { padding-left: 1.4rem; }
+    ol > li {
+      list-style: decimal outside;
+      &::marker { color: $primary-color; font-weight: 700; }
+    }
+  }
+
+  .hk27-projet__a-venir {
+    font-style: italic;
+    color: $text-color-light;
+  }
+
+  /* Logos partenaires : composant `.partenaires-logos` du site, resserré. */
+  .hk27-projet__logos {
+    gap: 0.75rem 1.25rem;
+    margin-top: 1.25rem;
+    padding-top: 1rem;
+
+    * { margin-bottom: 0; }
+
+    ul {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem 1.4rem;
+      padding: 0;
+    }
+
+    li {
+      padding-left: 0;
+      margin: 0;
+      &::before { content: none; }
+    }
+
+    .partenaires-logos__img {
+      height: 38px !important;
+      max-width: 140px !important;
+      margin: 0;
+      border-radius: 0;
+      box-shadow: none;
+    }
+  }
+}

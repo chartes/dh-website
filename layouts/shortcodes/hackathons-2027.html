@@ -1,0 +1,97 @@
+{{- /*
+  Semaine de hackathons 2027 : bandeau des soutiens, sommaire et fiches projets.
+  Données : data/fr/hackathons_2027.yml (rien n'est recopié dans le billet).
+
+  Appels :
+    {{< hackathons-2027 bloc="soutiens" >}}   logos de l'organisateur et des sponsors
+    {{< hackathons-2027 bloc="sommaire" >}}   liste des projets, liens vers les fiches
+    {{< hackathons-2027 bloc="projets" >}}    une fiche par projet
+
+  Composants repris du site : rangées de logos de la page d'accueil
+  (`.home-logos-group`), logos partenaires (`.partenaires-logos`). Mise en page
+  des fiches : assets/scss/_typography.scss, bloc « Hackathons 2027 ».
+
+  RGAA 1.1 / 6.1 — un logo seul dans un lien porte une alternative qui nomme la
+  destination ; 13.2 — ouverture en nouvelle fenêtre signalée.
+  RGAA 9.1 — le billet structure ses sections en <h3> : les fiches sont en <h4>.
+  RGAA 9.3 — rangées de logos et sommaire = listes.
+  RGAA 1.9 — illustration et crédit liés par <figure>/<figcaption>.
+*/ -}}
+{{- $data := index site.Data "fr" "hackathons_2027" -}}
+{{- $bloc := .Get "bloc" -}}
+
+{{- if eq $bloc "soutiens" }}
+<div class="hk27-soutiens">
+  {{- range $data.soutiens }}
+  <div class="home-logos-group">
+    {{ with .label }}<p class="home-logos-group__label">{{ . }}</p>{{ end }}
+    <ul class="home-logos-group__row list-unstyled mb-0">
+      {{- range .items }}
+      {{- $cfg := imageConfig (printf "static/%s" .src) }}
+      {{- $img := printf `<img src="/%s" alt="%s" width="%d" height="%d" class="home-logos-group__img" loading="lazy">` .src (.alt | htmlEscape) $cfg.Width $cfg.Height }}
+      <li class="d-flex">
+        {{- if .url }}
+        <a href="{{ .url }}" target="_blank" rel="noopener" class="home-logos-group__item">{{ $img | safeHTML }}<span class="sr-only"> (nouvelle fenêtre)</span></a>
+        {{- else }}
+        <span class="home-logos-group__item">{{ $img | safeHTML }}</span>
+        {{- end }}
+      </li>
+      {{- end }}
+    </ul>
+  </div>
+  {{- end }}
+</div>
+
+{{- else if eq $bloc "sommaire" }}
+<ol class="hk27-sommaire">
+  {{- range $i, $p := $data.projets }}
+  <li><a href="#projet-{{ printf "%02d" (add $i 1) }}">{{ $p.titre | markdownify }}</a></li>
+  {{- end }}
+</ol>
+
+{{- else if eq $bloc "projets" }}
+<div class="hk27-projets">
+  {{- range $i, $p := $data.projets }}
+  {{- $num := printf "%02d" (add $i 1) }}
+  <section class="hk27-projet{{ if not $p.image }} hk27-projet--sans-image{{ end }}" id="projet-{{ $num }}" aria-labelledby="projet-{{ $num }}-titre">
+    {{- with $p.image }}
+    {{- $cfg := imageConfig (printf "static/%s" .) }}
+    <figure class="hk27-projet__figure">
+      <img src="/{{ . }}" alt="{{ $p.alt }}" width="{{ $cfg.Width }}" height="{{ $cfg.Height }}" class="hk27-projet__img" loading="lazy" decoding="async">
+      {{- with $p.credit }}
+      <figcaption class="hk27-projet__credit">{{ . | markdownify }}</figcaption>
+      {{- end }}
+    </figure>
+    {{- end }}
+    <div class="hk27-projet__texte">
+      <p class="hk27-projet__num">Projet {{ $num }}</p>
+      <h4 class="hk27-projet__titre" id="projet-{{ $num }}-titre">{{ $p.titre | markdownify }}</h4>
+      {{- with $p.porteurs }}
+      <p class="hk27-projet__porteurs">{{ if in . "," }}Porteurs{{ else }}Porteur{{ end }}&nbsp;: {{ partial "linked-persons-text.html" . }}</p>
+      {{- end }}
+      {{- with $p.projet }}
+      <p class="hk27-projet__porteurs">{{ . | markdownify }}</p>
+      {{- end }}
+      <div class="hk27-projet__description">
+        {{- with $p.description }}
+        {{ . | $.Page.RenderString (dict "display" "block") }}
+        {{- else }}
+        <p class="hk27-projet__a-venir">Présentation à venir.</p>
+        {{- end }}
+      </div>
+      {{- with $p.partenaires }}
+      <div class="partenaires-logos hk27-projet__logos">
+        <p class="partenaires-logos__label">{{ if gt (len .) 1 }}Partenaires{{ else }}Partenaire{{ end }}</p>
+        <ul class="list-unstyled">
+          {{- range . }}
+          {{- $cfg := imageConfig (printf "static/%s" .src) }}
+          <li><img src="/{{ .src }}" alt="{{ .alt }}" width="{{ $cfg.Width }}" height="{{ $cfg.Height }}" class="partenaires-logos__img" loading="lazy"></li>
+          {{- end }}
+        </ul>
+      </div>
+      {{- end }}
+    </div>
+  </section>
+  {{- end }}
+</div>
+{{- end -}}
