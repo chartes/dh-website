@@ -4140,40 +4140,59 @@ a.person-name-link {
     }
   }
 
-  /* Fiches projets. */
+  /* Fiches projets. Toutes bâties pareil : séparateur, en-tête sur toute la
+     largeur (numéro, titre, porteurs, tags), puis illustration toujours à
+     gauche et texte à droite ; empilés sous 768 px. */
   .hk27-projet {
-    display: grid;
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    gap: 1rem 2.25rem;
-    align-items: start;
-    padding: 2.25rem 0;
+    position: relative;
+    padding: 2.75rem 0 2.5rem;
     margin: 0;
-    border-top: 1px solid $border-color;
+    border-top: 1px solid rgba($secondary-color, 0.3);
     scroll-margin-top: 6rem;
+
+    /* Séparateur : filet fin sur toute la largeur, amorcé d'un trait rouge
+       court, idiome des titres de section du billet (`h3`). */
+    &::before {
+      content: "";
+      position: absolute;
+      top: -2px;
+      left: 0;
+      width: 3rem;
+      height: 3px;
+      background: $primary-color;
+    }
 
     /* `.content *` (thème) ajoute 20 px sous chaque bloc : la fiche gère
        seule ses espacements. */
     > *,
     .hk27-projet__texte > :last-child { margin-bottom: 0; }
 
-    /* Alternance illustration à gauche / à droite. */
-    &:nth-child(even) {
-      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-      .hk27-projet__figure { order: 2; }
-    }
-
-    &--sans-image,
-    &--sans-image:nth-child(even) { grid-template-columns: minmax(0, 1fr); }
-
-    @include tablet {
-      &,
-      &:nth-child(even) { grid-template-columns: minmax(0, 1fr); }
-      &:nth-child(even) .hk27-projet__figure { order: 0; }
-    }
+    > .hk27-projet__entete { margin-bottom: 1.5rem; }
   }
 
+  .hk27-projet__corps {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 1.25rem 2.25rem;
+    align-items: start;
+
+    > * { margin-bottom: 0; }
+
+    @include tablet { grid-template-columns: minmax(0, 1fr); }
+  }
+
+  .hk27-projet--sans-image .hk27-projet__corps { grid-template-columns: minmax(0, 1fr); }
+
+  /* L'illustration accompagne la lecture : elle reste en vue tant que le
+     texte voisin défile (au-delà de 768 px), ce qui comble l'écart de
+     hauteur entre une image et une longue description. */
   .hk27-projet__figure {
-    margin: 0.35rem 0 0;
+    margin: 0.3rem 0 0;
+
+    @media (min-width: 768px) {
+      position: sticky;
+      top: 6.5rem;
+    }
   }
 
   /* Illustration entière, jamais recadrée : les visuels très hauts (pages
@@ -4189,6 +4208,42 @@ a.person-name-link {
     box-shadow: none;
 
     @include tablet { max-height: 20rem; }
+  }
+
+  /* Tags discipline / méthode : pastilles de l'en-tête des billets
+     (`.actu-single__kind`, `.actu-single__acronym`). */
+  .hk27-projet__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    padding: 0;
+    margin: 0.75rem 0 0;
+
+    li {
+      padding-left: 0;
+      margin: 0;
+      &::before { content: none; }
+    }
+  }
+
+  .hk27-tag {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    line-height: 1.4;
+    padding: 0.22rem 0.6rem;
+    border-radius: 3px;
+
+    &--discipline {
+      color: $pc-hackathon;
+      background: rgba($pc-hackathon, 0.12);
+    }
+
+    &--methode {
+      color: $secondary-color;
+      background: rgba($secondary-color, 0.1);
+    }
   }
 
   .hk27-projet__credit {
@@ -4231,7 +4286,6 @@ a.person-name-link {
   }
 
   .hk27-projet__description {
-    margin-top: 1rem;
     font-size: 0.95rem;
 
     > :last-child { margin-bottom: 0; }

@@ -44,12 +44,15 @@ soutiens:
       #   url: "https://…"
 
 # ── Projets ─────────────────────────────────────────────────────────────────
-# Champs : `titre`, `porteurs` (noms séparés par des virgules, liés à leur fiche
+# Champs : `titre`, `discipline` et `methode` (les deux tags affichés sous le
+# titre), `porteurs` (noms séparés par des virgules, liés à leur fiche
 # s'ils en ont une), `projet` (ligne de financement, Markdown), `description`
 # (Markdown ; vide = « Présentation à venir »), `image`, `alt`, `credit`
-# (Markdown), `partenaires` (liste de logos).
+# (Markdown), `partenaires` (logos, affichés sous l'intitulé « Institutions »).
 projets:
   - titre: "Extraction automatique de lieux nommés symbolisés dans les cartes européennes à moyenne échelle, XVII-XVIIIe siècles"
+    discipline: "Cartographie historique"
+    methode: "Vision par ordinateur"
     porteurs: "Bertrand Dumenieu"
     image: "images/blog/hackathons-2027/projets/01.jpg"
     alt: "Extrait d’une carte ancienne à moyenne échelle, couverte de pictogrammes et de toponymes annotés"
@@ -60,6 +63,8 @@ projets:
       - { alt: "Logo du Centre de recherches historiques (CRH)", src: "images/blog/hackathons-2027/logos/crh.png" }
 
   - titre: "Contribuer à la valorisation du patrimoine aéronautique par la reconnaissance d’images"
+    discipline: "Patrimoine aéronautique"
+    methode: "Vision par ordinateur"
     image: "images/blog/hackathons-2027/projets/02.jpg"
     alt: "Photographie ancienne d’un avion Blériot au sol, avec deux hommes à ses côtés"
     credit: "Illustration : collections du musée de l’Air et de l’Espace"
@@ -71,6 +76,8 @@ projets:
       - { alt: "Logo du musée de l’Air et de l’Espace", src: "images/blog/hackathons-2027/logos/musee-air-espace.png" }
 
   - titre: "Le monde diplomatique : itinéraires croisés des acteurs du multilatéralisme"
+    discipline: "Relations internationales"
+    methode: "LLM"
     porteurs: "Florian Cafiero"
     image: "images/blog/hackathons-2027/projets/03.png"
     alt: "Capture d’écran de la base Minutes of Multilateralism : portraits et fiches de trois diplomates"
@@ -82,6 +89,8 @@ projets:
       - { alt: "Logo du Laboratoire de recherche de l’EPITA (LRE)", src: "images/blog/hackathons-2027/logos/epita-lre.png" }
 
   - titre: "Open Armorial"
+    discipline: "Héraldique"
+    methode: "LLM"
     porteurs: "Olivier Morin"
     image: "images/blog/hackathons-2027/projets/04.jpg"
     alt: "Planche de blasons gravés, numérotés, tirée de l’Armorial général de J.-B. Rietstap"
@@ -98,6 +107,8 @@ projets:
       - { alt: "Logo de l’Institut Jean-Nicod", src: "images/blog/hackathons-2027/logos/institut-jean-nicod.png" }
 
   - titre: "InfoVoxTracker II : comparer les 4 chaînes d'info en continu françaises"
+    discipline: "Études des médias"
+    methode: "TAL"
     image: "images/blog/hackathons-2027/projets/05.jpg"
     alt: "Deux écrans de télévision diffusant des chaînes d’information en continu"
     description: |
@@ -110,6 +121,8 @@ projets:
       - { alt: "Logo d’InfoVox Tracker", src: "images/blog/hackathons-2027/logos/infovox-tracker.png" }
 
   - titre: "Modéliser l'amour dans un corpus littéraire médiéval"
+    discipline: "Littérature médiévale"
+    methode: "TAL"
     porteurs: "Jean-Baptiste Camps"
     image: "images/blog/hackathons-2027/projets/06.jpg"
     alt: "Lettrine enluminée : Lancelot et Guenièvre à la fenêtre d’une tour"
@@ -135,6 +148,8 @@ projets:
       - { alt: "Logo du projet ERC LostMA", src: "images/blog/hackathons-2027/logos/lostma.png" }
 
   - titre: "Restitution générative, automatisation et recherche sémantique sur le corpus 3D de l'Armenian Cultural Heritage Institute"
+    discipline: "Histoire de l’art"
+    methode: "Vision par ordinateur"
     porteurs: "Hule Kechichian"
     image: "images/blog/hackathons-2027/projets/07.jpg"
     alt: "Visuel tiré du modèle 3D d’une église arménienne en pierre, aux arcs et fenêtres colorisés"
@@ -145,6 +160,8 @@ projets:
       - { alt: "Logo de l’Armenian Cultural Heritage Institute (ACHI)", src: "images/blog/hackathons-2027/logos/achi.png" }
 
   - titre: "Enrichir la bibliothèque Savoirs par IA"
+    discipline: "Histoire des sciences"
+    methode: "TAL"
     porteurs: "Simon Talaga, Chloé Ragazzoli, Carmen Brando, Christian Jacob"
     image: "images/blog/hackathons-2027/projets/08.png"
     alt: "Graphe radial reliant les articles de la bibliothèque numérique Savoirs"
@@ -162,6 +179,8 @@ projets:
       - { alt: "Logo de Savoirs", src: "images/blog/hackathons-2027/logos/savoirs.png" }
 
   - titre: "Partir en vacances avec les écoliers berbères d’Azrou (Maroc) entre 1931 et 1936 : isoler et documenter les dessins des écoliers"
+    discipline: "Anthropologie"
+    methode: "Vision par ordinateur"
     porteurs: "Emilie Groshens"
     image: "images/blog/hackathons-2027/projets/09.jpg"
     alt: "Dessin d’un coq au crayon sur une page de cahier d’écolier, entouré de notes manuscrites"
@@ -175,6 +194,8 @@ projets:
       - { alt: "Logos de la Maison méditerranéenne des sciences de l’homme (MMSH), d’Aix-Marseille Université et du CNRS", src: "images/blog/hackathons-2027/logos/mmsh.png" }
 
   - titre: "Books within books - Détecter les objets écrits dans les miniatures médiévales"
+    discipline: "Histoire du livre"
+    methode: "Vision par ordinateur"
     porteurs: "Dominique Stutzmann"
     image: "images/blog/hackathons-2027/projets/10.jpg"
     alt: "Miniature de David composant le psautier ; les livres détectés par les modèles sont encadrés en couleur"
@@ -191,6 +212,8 @@ projets:
       - { alt: "Logo du Centre national de la recherche scientifique (CNRS)", src: "images/blog/hackathons-2027/logos/cnrs.png" }
 
   - titre: "« Nous devons donner aux inspections toutes les chances de réussir » : chronologie des discours concernant l'intervention de 2003 en Irak (France, USA, Israël)"
+    discipline: "Histoire contemporaine"
+    methode: "TAL"
     image: "images/blog/hackathons-2027/projets/11.jpg"
     alt: "Affiche du projet OSS, Organiser la surprise stratégique : silhouettes d’avions de chasse sur fond rouge"
     description: |
@@ -201,6 +224,8 @@ projets:
       - { alt: "Logo du projet OSS, Organiser la surprise stratégique", src: "images/blog/hackathons-2027/logos/oss.png" }
 
   - titre: "Manuscrits en réseau : explorer le patrimoine médiéval danois"
+    discipline: "Codicologie"
+    methode: "Analyse de réseaux"
     porteurs: "Paola Peratello"
     projet: "Projet ANR-23-CPJ1-0118-01 (2024-2028) [Digital Approaches to the Survival and Loss of Old Norse Romances](https://www.chartes.psl.eu/recherche/centre-jean-mabillon/projets-de-recherche/digital-approaches-survival-and-loss-old-norse-romances)"
     image: "images/blog/hackathons-2027/projets/12.jpg"
@@ -215,6 +240,8 @@ projets:
       - { alt: "Logo de l’Agence nationale de la recherche (ANR)", src: "images/blog/hackathons-2027/logos/anr.png" }
 
   - titre: "Des référentiels pour favoriser l’usage de l’IA dans la fouille des catalogues monétaires"
+    discipline: "Numismatique"
+    methode: "LLM"
     porteurs: "Katherine Gruel"
     image: "images/blog/hackathons-2027/projets/13.jpg"
     alt: "Amas de monnaies gauloises en argent issues d’un trésor"
@@ -226,6 +253,8 @@ projets:
       - { alt: "Logo du laboratoire AOROC (Archéologie et philologie d’Orient et d’Occident), CNRS et PSL", src: "images/blog/hackathons-2027/logos/aoroc.png" }
 
   - titre: "De petits plats dans les grands : les voyages d'étude dans les itinéraires des boursières et boursiers Rockefeller 1914-1970"
+    discipline: "Histoire transnationale"
+    methode: "TAL"
     porteurs: "Pierre-Yves Saunier"
     image: "images/blog/hackathons-2027/projets/14.jpg"
     alt: "Fiche dactylographiée retraçant les voyages d’un boursier de la Fondation Rockefeller"
@@ -242,6 +271,8 @@ projets:
       - { alt: "Logo de l’Université de Zurich", src: "images/blog/hackathons-2027/logos/uzh.png" }
 
   - titre: "Diversity on the Stage : cartographier les discours sur la diversité et l’inclusion"
+    discipline: "Études de mode"
+    methode: "TAL"
     porteurs: "Alice Audrezet"
     image: "images/blog/hackathons-2027/projets/15.jpg"
     alt: "Capture d’écran d’une publication Instagram consacrée à des créateurs de mode"
@@ -252,7 +283,10 @@ projets:
     partenaires:
       - { alt: "Logo de l’Institut français de la mode (IFM)", src: "images/blog/hackathons-2027/logos/ifm.png" }
 
-  # Projet incomplet : description, illustration et logos à compléter.
+  # Projet incomplet : illustration et logos à compléter.
   - titre: "Structures des réseaux de personnages chez Balzac"
+    discipline: "Littérature"
+    methode: "TAL"
     porteurs: "Maria Kirbasova, Denise Atzori, Thierry Poibeau"
-    description: ""
+    description: |
+      La complexité et l'organisation singulière des personnages de la Comédie humaine de Balzac fascinent depuis longtemps chercheurs et lecteurs. Ce projet vise à mobiliser l'annotation automatique et d'autres outils de TAL pour les caractériser et étudier leur évolution au fil du temps.

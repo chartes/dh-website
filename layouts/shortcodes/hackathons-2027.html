@@ -17,7 +17,7 @@
   RGAA 9.3 — rangées de logos et sommaire = listes.
   RGAA 1.9 — illustration et crédit liés par <figure>/<figcaption>.
 */ -}}
-{{- $data := index site.Data "fr" "hackathons_2027" -}}
+{{- $data := index hugo.Data "fr" "hackathons_2027" -}}
 {{- $bloc := .Get "bloc" -}}
 
 {{- if eq $bloc "soutiens" }}
@@ -54,6 +54,27 @@
   {{- range $i, $p := $data.projets }}
   {{- $num := printf "%02d" (add $i 1) }}
   <section class="hk27-projet{{ if not $p.image }} hk27-projet--sans-image{{ end }}" id="projet-{{ $num }}" aria-labelledby="projet-{{ $num }}-titre">
+    {{- /* En-tête sur toute la largeur : le texte placé à côté de l'image
+         s'en trouve raccourci, et chaque fiche s'ouvre de la même façon. */}}
+    <div class="hk27-projet__entete">
+      <p class="hk27-projet__num">Projet {{ $num }}</p>
+      <h4 class="hk27-projet__titre" id="projet-{{ $num }}-titre">{{ $p.titre | markdownify }}</h4>
+      {{- with $p.porteurs }}
+      <p class="hk27-projet__porteurs">{{ if in . "," }}Porteurs{{ else }}Porteur{{ end }}&nbsp;: {{ partial "linked-persons-text.html" . }}</p>
+      {{- end }}
+      {{- with $p.projet }}
+      <p class="hk27-projet__porteurs">{{ . | markdownify }}</p>
+      {{- end }}
+      {{- /* RGAA 1.1 / 3.1 — la nature du tag est donnée en texte masqué,
+           la couleur ne fait que la redoubler. */}}
+      {{- if or $p.discipline $p.methode }}
+      <ul class="hk27-projet__tags">
+        {{- with $p.discipline }}<li class="hk27-tag hk27-tag--discipline"><span class="sr-only">Discipline : </span>{{ . }}</li>{{ end }}
+        {{- with $p.methode }}<li class="hk27-tag hk27-tag--methode"><span class="sr-only">Méthode : </span>{{ . }}</li>{{ end }}
+      </ul>
+      {{- end }}
+    </div>
+    <div class="hk27-projet__corps">
     {{- with $p.image }}
     {{- $cfg := imageConfig (printf "static/%s" .) }}
     <figure class="hk27-projet__figure">
@@ -64,14 +85,6 @@
     </figure>
     {{- end }}
     <div class="hk27-projet__texte">
-      <p class="hk27-projet__num">Projet {{ $num }}</p>
-      <h4 class="hk27-projet__titre" id="projet-{{ $num }}-titre">{{ $p.titre | markdownify }}</h4>
-      {{- with $p.porteurs }}
-      <p class="hk27-projet__porteurs">{{ if in . "," }}Porteurs{{ else }}Porteur{{ end }}&nbsp;: {{ partial "linked-persons-text.html" . }}</p>
-      {{- end }}
-      {{- with $p.projet }}
-      <p class="hk27-projet__porteurs">{{ . | markdownify }}</p>
-      {{- end }}
       <div class="hk27-projet__description">
         {{- with $p.description }}
         {{ . | $.Page.RenderString (dict "display" "block") }}
@@ -81,7 +94,7 @@
       </div>
       {{- with $p.partenaires }}
       <div class="partenaires-logos hk27-projet__logos">
-        <p class="partenaires-logos__label">{{ if gt (len .) 1 }}Partenaires{{ else }}Partenaire{{ end }}</p>
+        <p class="partenaires-logos__label">{{ if gt (len .) 1 }}Institutions{{ else }}Institution{{ end }}</p>
         <ul class="list-unstyled">
           {{- range . }}
           {{- $cfg := imageConfig (printf "static/%s" .src) }}
@@ -90,6 +103,7 @@
         </ul>
       </div>
       {{- end }}
+    </div>
     </div>
   </section>
   {{- end }}
