@@ -4140,6 +4140,15 @@ a.person-name-link {
     }
   }
 
+  /* Les fiches débordent de la colonne du billet (col-lg-9) pour occuper
+     toute la largeur du conteneur Bootstrap : 930 px de 992 à 1199 px,
+     1110 px au-delà, au lieu de 690 et 825 px. Le texte gagne en largeur
+     sans dépasser ~80 signes par ligne. */
+  .hk27-projets {
+    @media (min-width: 992px)  { margin-left: -120px; margin-right: -120px; }
+    @media (min-width: 1200px) { margin-left: -142.5px; margin-right: -142.5px; }
+  }
+
   /* Fiches projets. Toutes bâties pareil : séparateur, en-tête sur toute la
      largeur (numéro, titre, porteurs, tags), puis illustration toujours à
      gauche et texte à droite ; empilés sous 768 px. */
@@ -4183,16 +4192,8 @@ a.person-name-link {
 
   .hk27-projet--sans-image .hk27-projet__corps { grid-template-columns: minmax(0, 1fr); }
 
-  /* L'illustration accompagne la lecture : elle reste en vue tant que le
-     texte voisin défile (au-delà de 768 px), ce qui comble l'écart de
-     hauteur entre une image et une longue description. */
   .hk27-projet__figure {
     margin: 0.3rem 0 0;
-
-    @media (min-width: 768px) {
-      position: sticky;
-      top: 6.5rem;
-    }
   }
 
   /* Illustration entière, jamais recadrée : les visuels très hauts (pages

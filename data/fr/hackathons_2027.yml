@@ -65,6 +65,7 @@ projets:
   - titre: "Contribuer à la valorisation du patrimoine aéronautique par la reconnaissance d’images"
     discipline: "Patrimoine aéronautique"
     methode: "Vision par ordinateur"
+    porteurs: "Valérie Joyaux"
     image: "images/blog/hackathons-2027/projets/02.jpg"
     alt: "Photographie ancienne d’un avion Blériot au sol, avec deux hommes à ses côtés"
     credit: "Illustration : collections du musée de l’Air et de l’Espace"
@@ -109,6 +110,7 @@ projets:
   - titre: "InfoVoxTracker II : comparer les 4 chaînes d'info en continu françaises"
     discipline: "Études des médias"
     methode: "TAL"
+    porteurs: "Baptiste Queuche"
     image: "images/blog/hackathons-2027/projets/05.jpg"
     alt: "Deux écrans de télévision diffusant des chaînes d’information en continu"
     description: |
@@ -214,6 +216,7 @@ projets:
   - titre: "« Nous devons donner aux inspections toutes les chances de réussir » : chronologie des discours concernant l'intervention de 2003 en Irak (France, USA, Israël)"
     discipline: "Histoire contemporaine"
     methode: "TAL"
+    porteurs: "Fantin Le Ber, Boris Delageniere, Flora Delamare"
     image: "images/blog/hackathons-2027/projets/11.jpg"
     alt: "Affiche du projet OSS, Organiser la surprise stratégique : silhouettes d’avions de chasse sur fond rouge"
     description: |
