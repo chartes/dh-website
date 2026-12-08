@@ -44,7 +44,7 @@ Les étudiants se répartissent en équipes, une par projet. Chaque équipe est 
 <li><span class="retro-agenda__date">Vendredi 15 janvier :</span> achèvement et documentation le matin ; restitution des résultats l’après-midi</li>
 </ul>
 
-### Les seize projets
+### Les seize projets {.hk27-large}
 
 {{< hackathons-2027 bloc="sommaire" >}}
 
