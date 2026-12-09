@@ -15,7 +15,7 @@ soutiens:
   - label: "Organisation et accueil"
     items:
       - alt: "Logo de l’École nationale des chartes – PSL"
-        src: "images/Logo-chartes+PSL-coul_0.png"
+        src: "images/blog/hackathons-2027/logos/enc-psl.png"
         url: "https://www.chartes.psl.eu/"
 
   - label: "Avec le soutien de"
