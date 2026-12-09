@@ -287,16 +287,25 @@ projets:
     partenaires:
       - { alt: "Logo de l’Institut français de la mode (IFM)", src: "images/blog/hackathons-2027/logos/ifm.png", grand: true }
 
-  # Projet incomplet : illustration et logos à compléter.
   - titre: "Structures des réseaux de personnages chez Balzac"
     discipline: "Littérature"
     methode: "TAL"
     porteurs: "Maria Kirbasova, Denise Atzori, Thierry Poibeau"
+    image: "images/blog/hackathons-2027/projets/16.jpg"
+    alt: "Lithographie satirique du XIXe siècle : six personnages en procession, reliés par un graphe et annotés comme entités nommées (prêtre, officiant, lettré, bourgeois, bourgeoise, moine)"
     description: |
       La complexité et l'organisation singulière des personnages de la Comédie humaine de Balzac fascinent depuis longtemps chercheurs et lecteurs. Ce projet vise à mobiliser l'annotation automatique et d'autres outils de TAL pour les caractériser et étudier leur évolution au fil du temps.
 
-  # Projet 17 : emplacement réservé. Remplacer le titre, puis renseigner
-  # `discipline`, `methode`, `porteurs`, `description`, `image`, `alt`,
-  # `credit` et `partenaires` sur le modèle des fiches ci-dessus.
-  - titre: "Projet à annoncer"
-    description: ""
+  - titre: "Chanter la nation au cinéma"
+    discipline: "Histoire du cinéma"
+    methode: "Vision par ordinateur"
+    porteurs: "Wafa Ghermani"
+    image: "images/blog/hackathons-2027/projets/17.jpg"
+    alt: "Photogramme d’un film d’hymne national taïwanais : fanfare et foule en uniforme devant un pavillon de style chinois, avec en surimpression les paroles « À l’avant-garde du peuple »"
+    description: |
+      En 1945, la République de Chine se voit confier l’autorité sur l’île de Taiwan qui sort de 50 ans de colonisation japonaise. En 1949, les troupes nationalistes chinoises et un million de personnes réfugiées, se replient sur l’île, chassées par les communistes en Chine. Le gouvernement s'attache alors à imposer aussi bien aux habitants locaux, qu'aux réfugiés une image de la République de Chine héritière de l’histoire chinoise et légitime sur tout le territoire chinois. L’une de ses stratégies est d’imposer, à partir de 1953, la projection avant les séances de cinéma d’un film sur fond d’hymne national qui allie les paroles de la chanson à des images. Le corpus se compose de ces films sauvegardés, souvent en mauvais état, non datés et produits par les studios nationaux. Cette étude vise à comprendre la stratégie audiovisuelle à l’œuvre entre les choix de paroles et les images qui les illustrent, afin de comprendre l’évolution de la représentation de la République de Chine, de la dictature à la démocratisation.
+
+      Pendant la semaine, il s’agira de transcrire les chants, d’associer le discours aux plans des films et d’identifier s’il existe des motifs visuels propres selon le sens des mots.
+    partenaires:
+      - { alt: "Logo de l’Université nationale centrale (Taiwan)", src: "images/blog/hackathons-2027/logos/ncu.png" }
+      - { alt: "Logo de l’IRCAV", src: "images/blog/hackathons-2027/logos/ircav.png" }
