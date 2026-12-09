@@ -1,8 +1,10 @@
 ---
-title: "Seize projets pour la semaine de hackathons 2027"
+title: "Dix-sept projets pour la semaine de hackathons 2027"
+# Sous-titre affiché sous le titre du billet (layouts/post/single.html).
+subtitle: "Hackathons et compétitions en IA pour les SHS"
 date: 2026-12-08
 draft: false
-description: "Du 11 au 15 janvier 2027, 40 étudiants du master Humanités numériques travaillent sur seize projets proposés par des laboratoires, des projets de recherche et des institutions patrimoniales."
+description: "IA pour les SHS : du 11 au 15 janvier 2027, 40 étudiants du master Humanités numériques travaillent sur dix-sept projets proposés par des laboratoires, des projets de recherche et des institutions patrimoniales."
 category: "hackathon"
 acronym: "Hackathon SHS 2027"
 # Mise en avant dans le bloc « Actualités du master » de /master/.
@@ -16,13 +18,13 @@ type: "post"
 ---
 
 <p class="actu-chapeau">
-Le master «&nbsp;Humanités numériques&nbsp;» de l’École nationale des chartes - PSL organise, du 11 au 15 janvier 2027, une semaine de hackathons et de compétitions en IA et en science des données pour les SHS. 40 étudiants du master, en M1 et en M2, y participent. L’appel à propositions 2026-2027 a reçu 42 soumissions&nbsp;: 16 projets ont été retenus, qui couvrent une grande variété de données et de méthodes.</p>
+Le master «&nbsp;Humanités numériques&nbsp;» de l’École nationale des chartes - PSL organise, du 11 au 15 janvier 2027, une semaine de hackathons et de compétitions en IA et en science des données pour les SHS. 40 étudiants du master, en M1 et en M2, y participent. L’appel à propositions 2026-2027 a reçu 42 soumissions&nbsp;: 17 projets ont été retenus, qui couvrent une grande variété de données et de méthodes.</p>
 
 {{< hackathons-2027 bloc="soutiens" >}}
 
 <ul class="hk27-chiffres">
 <li><strong>42</strong> <span>propositions reçues</span></li>
-<li><strong>16</strong> <span>projets retenus</span></li>
+<li><strong>17</strong> <span>projets retenus</span></li>
 <li><strong>40</strong> <span>étudiants</span></li>
 <li><strong>5</strong> <span>encadrants</span></li>
 <li><strong>2</strong> <span>pôles d’expertise</span></li>
@@ -30,7 +32,7 @@ Le master «&nbsp;Humanités numériques&nbsp;» de l’École nationale des cha
 
 - **Dates :** du lundi 11 au vendredi 15 janvier 2027
 - **Lieu :** École nationale des chartes - PSL, 65 rue de Richelieu, Paris&nbsp;2<sup>e</sup>
-- **Organisation :** <a href="/equipe/chahan-vidal-gorene/" class="person-name-link">Chahan Vidal-Gorène</a>, responsable du master «&nbsp;Humanités numériques&nbsp;»
+- **Organisation :** <a href="/equipe/chahan-vidal-gorène/" class="person-name-link">Chahan Vidal-Gorène</a>, responsable du master «&nbsp;Humanités numériques&nbsp;»
 
 ### Méthode
 
@@ -44,7 +46,7 @@ Les étudiants se répartissent en équipes, une par projet. Chaque équipe est 
 <li><span class="retro-agenda__date">Vendredi 15 janvier :</span> achèvement et documentation le matin ; restitution des résultats l’après-midi</li>
 </ul>
 
-### Les seize projets {.hk27-large}
+### Les dix-sept projets {.hk27-large}
 
 {{< hackathons-2027 bloc="sommaire" >}}
 

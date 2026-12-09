@@ -4019,7 +4019,18 @@ a.person-name-link {
   .hackathon-card__cta { text-decoration: none; }
 }
 
-/* — Billet « Seize projets pour la semaine de hackathons 2027 » —
+/* Sous-titre facultatif d'un billet (frontmatter `subtitle`,
+   layouts/post/single.html). $primary-color sur blanc = 6,55:1. */
+.actu-single__subtitle {
+  font-family: $secondary-font;
+  font-size: 1.35rem;
+  font-style: italic;
+  line-height: 1.3;
+  color: $primary-color;
+  margin: -0.35rem 0 0.75rem;
+}
+
+/* — Billet « Dix-sept projets pour la semaine de hackathons 2027 » —
    Gabarit : layouts/shortcodes/hackathons-2027.html ; données :
    data/fr/hackathons_2027.yml. Rien n'est encadré : bandeau de logos repris de
    la page d'accueil, chiffres traités en simple effet de police, fiches projets
@@ -4224,8 +4235,10 @@ a.person-name-link {
     padding: 0;
     margin: 0.75rem 0 0;
 
+    /* Pas de `padding-left: 0` ici : il écraserait le rembourrage de la
+       pastille et décentrerait son texte. `.hk27-tag` l'emporte déjà sur
+       `.content ul li` du thème. */
     li {
-      padding-left: 0;
       margin: 0;
       &::before { content: none; }
     }
@@ -4237,7 +4250,7 @@ a.person-name-link {
     font-weight: 700;
     letter-spacing: 0.04em;
     line-height: 1.4;
-    padding: 0.22rem 0.6rem;
+    padding: 0.25rem 0.65rem;
     border-radius: 3px;
 
     &--discipline {
@@ -4332,11 +4345,17 @@ a.person-name-link {
     }
 
     .partenaires-logos__img {
-      height: 48px !important;
-      max-width: 180px !important;
+      height: 56px !important;
+      max-width: 210px !important;
       margin: 0;
       border-radius: 0;
       box-shadow: none;
     }
+
+    /* Cartouches très allongés (plusieurs logos sur une ligne). */
+    .partenaires-logos__img--large { max-width: 380px !important; }
+
+    /* Logos au lettrage très fin, illisibles à la hauteur commune. */
+    .partenaires-logos__img--grand { height: 84px !important; }
   }
 }

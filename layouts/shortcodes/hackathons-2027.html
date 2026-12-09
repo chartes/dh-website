@@ -94,11 +94,13 @@
       </div>
       {{- with $p.partenaires }}
       <div class="partenaires-logos hk27-projet__logos">
-        <p class="partenaires-logos__label">{{ if gt (len .) 1 }}Institutions{{ else }}Institution{{ end }}</p>
+        {{- /* Intitulé masqué à l'écran pour alléger la fiche, conservé pour
+             les lecteurs d'écran : il annonce la liste de logos qui suit. */}}
+        <p class="sr-only">{{ if gt (len .) 1 }}Institutions{{ else }}Institution{{ end }}</p>
         <ul class="list-unstyled">
           {{- range . }}
           {{- $cfg := imageConfig (printf "static/%s" .src) }}
-          <li><img src="/{{ .src }}" alt="{{ .alt }}" width="{{ $cfg.Width }}" height="{{ $cfg.Height }}" class="partenaires-logos__img" loading="lazy"></li>
+          <li><img src="/{{ .src }}" alt="{{ .alt }}" width="{{ $cfg.Width }}" height="{{ $cfg.Height }}" class="partenaires-logos__img{{ if .large }} partenaires-logos__img--large{{ end }}{{ if .grand }} partenaires-logos__img--grand{{ end }}" loading="lazy"></li>
           {{- end }}
         </ul>
       </div>

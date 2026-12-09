@@ -48,7 +48,8 @@ soutiens:
 # titre), `porteurs` (noms séparés par des virgules, liés à leur fiche
 # s'ils en ont une), `projet` (ligne de financement, Markdown), `description`
 # (Markdown ; vide = « Présentation à venir »), `image`, `alt`, `credit`
-# (Markdown), `partenaires` (logos, affichés sous l'intitulé « Institutions »).
+# (Markdown), `partenaires` (logos ; `large: true` pour un cartouche très allongé,
+# `grand: true` pour un logo au lettrage trop fin à la hauteur commune).
 projets:
   - titre: "Extraction automatique de lieux nommés symbolisés dans les cartes européennes à moyenne échelle, XVII-XVIIIe siècles"
     discipline: "Cartographie historique"
@@ -157,7 +158,7 @@ projets:
     alt: "Visuel tiré du modèle 3D d’une église arménienne en pierre, aux arcs et fenêtres colorisés"
     credit: "Illustration : Visual based on the 3D model of Saint Hovhannes Church in Sisian, © Armenian Cultural Heritage Institute"
     description: |
-      Les modèles 3D de l'Armenian Cultural Heritage Institute, issus de relevés photogrammétriques et lasergrammétriques, sont le terrain de jeu de trois défis: proposer des hypothèses traçables de restitution de la fresque d'Odigitria du monastère arménien de Harichavank (1231, conservée à environ 35 %), concevoir un agent automatisant le traitement des modèles, et rendre le corpus interrogeable par la forme, le motif ou la description textuelle (featuring le projet MESROP @ Calfa).
+      Les modèles 3D de l'Armenian Cultural Heritage Institute, issus de relevés photogrammétriques et lasergrammétriques, sont le terrain de jeu de trois défis: proposer des hypothèses traçables de restitution de la fresque d'Odigitria du monastère arménien de Harichavank (1231, conservée à environ 35 %), concevoir un agent automatisant le traitement des modèles, et rendre le corpus interrogeable par la forme, le motif ou la description textuelle (featuring le projet [MESROP](https://epigraphy.calfa.fr/#/about/mesrop) @ Calfa).
     partenaires:
       - { alt: "Logo de l’Armenian Cultural Heritage Institute (ACHI)", src: "images/blog/hackathons-2027/logos/achi.png" }
 
@@ -193,7 +194,7 @@ projets:
       - { alt: "Logo de l’Institut de recherches et d’études sur les mondes arabes et musulmans (IREMAM)", src: "images/blog/hackathons-2027/logos/iremam.png" }
       - { alt: "Logo de l’Institut français d’islamologie", src: "images/blog/hackathons-2027/logos/ifi.png" }
       - { alt: "Logo de la Maison de l’oralité", src: "images/blog/hackathons-2027/logos/maison-oralite.png" }
-      - { alt: "Logos de la Maison méditerranéenne des sciences de l’homme (MMSH), d’Aix-Marseille Université et du CNRS", src: "images/blog/hackathons-2027/logos/mmsh.png" }
+      - { alt: "Logos de la Maison méditerranéenne des sciences de l’homme (MMSH), d’Aix-Marseille Université et du CNRS", src: "images/blog/hackathons-2027/logos/mmsh.png", large: true }
 
   - titre: "Books within books - Détecter les objets écrits dans les miniatures médiévales"
     discipline: "Histoire du livre"
@@ -284,7 +285,7 @@ projets:
 
       L’analyse adoptera une perspective comparative, soit géographique (Paris, Milan, Londres et New York), soit temporelle (Paris, 2019–2026)
     partenaires:
-      - { alt: "Logo de l’Institut français de la mode (IFM)", src: "images/blog/hackathons-2027/logos/ifm.png" }
+      - { alt: "Logo de l’Institut français de la mode (IFM)", src: "images/blog/hackathons-2027/logos/ifm.png", grand: true }
 
   # Projet incomplet : illustration et logos à compléter.
   - titre: "Structures des réseaux de personnages chez Balzac"
@@ -293,3 +294,9 @@ projets:
     porteurs: "Maria Kirbasova, Denise Atzori, Thierry Poibeau"
     description: |
       La complexité et l'organisation singulière des personnages de la Comédie humaine de Balzac fascinent depuis longtemps chercheurs et lecteurs. Ce projet vise à mobiliser l'annotation automatique et d'autres outils de TAL pour les caractériser et étudier leur évolution au fil du temps.
+
+  # Projet 17 : emplacement réservé. Remplacer le titre, puis renseigner
+  # `discipline`, `methode`, `porteurs`, `description`, `image`, `alt`,
+  # `credit` et `partenaires` sur le modèle des fiches ci-dessus.
+  - titre: "Projet à annoncer"
+    description: ""
