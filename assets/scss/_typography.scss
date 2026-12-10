@@ -4062,10 +4062,12 @@ a.person-name-link {
       &::before { content: none; }
     }
 
-    .home-logos-group__row { gap: 1.25rem 1.6rem; }
+    /* Les sept soutiens tiennent sur une ligne dans la colonne de 826 px
+       (écrans ≥ 1200 px) ; en dessous, la rangée passe à la ligne. */
+    .home-logos-group__row { gap: 1.25rem 1rem; }
 
     .home-logos-group__img {
-      height: 44px !important;
+      height: 42px !important;
       max-width: 160px !important;
       opacity: 1;
       margin: 0;

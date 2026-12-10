@@ -37,11 +37,9 @@ soutiens:
       - alt: "Logo de l’association CartaData"
         src: "images/blog/hackathons-2027/logos/cartadata.png"
         url: "https://www.chartes.psl.eu/vie-de-campus/vie-etudiante-et-associative/cartadata"
-      # Sponsor supplémentaire à venir : déposer le logo (PNG, 160 px de haut)
-      # dans static/images/blog/hackathons-2027/logos/ et décommenter :
-      # - alt: "Logo de …"
-      #   src: "images/blog/hackathons-2027/logos/….png"
-      #   url: "https://…"
+      - alt: "Logo du laboratoire Lattice (Langues, textes, traitements informatiques, cognition)"
+        src: "images/blog/hackathons-2027/logos/lattice.png"
+        url: "https://www.lattice.cnrs.fr/"
 
 # ── Projets ─────────────────────────────────────────────────────────────────
 # Champs : `titre`, `discipline` et `methode` (les deux tags affichés sous le
@@ -291,10 +289,15 @@ projets:
     discipline: "Littérature"
     methode: "TAL"
     porteurs: "Maria Kirbasova, Denise Atzori, Thierry Poibeau"
+    projet: "Projet ERC CANON"
     image: "images/blog/hackathons-2027/projets/16.jpg"
     alt: "Lithographie satirique du XIXe siècle : six personnages en procession, reliés par un graphe et annotés comme entités nommées (prêtre, officiant, lettré, bourgeois, bourgeoise, moine)"
     description: |
       La complexité et l'organisation singulière des personnages de la Comédie humaine de Balzac fascinent depuis longtemps chercheurs et lecteurs. Ce projet vise à mobiliser l'annotation automatique et d'autres outils de TAL pour les caractériser et étudier leur évolution au fil du temps.
+    partenaires:
+      - { alt: "Logo du laboratoire Lattice (Langues, textes, traitements informatiques, cognition)", src: "images/blog/hackathons-2027/logos/lattice.png" }
+      - { alt: "Logo de l’École normale supérieure – PSL", src: "images/blog/hackathons-2027/logos/ens-psl.png" }
+      - { alt: "Logo du Conseil européen de la recherche (ERC)", src: "images/blog/hackathons-2027/logos/erc-ue.png" }
 
   - titre: "Chanter la nation au cinéma"
     discipline: "Histoire du cinéma"
