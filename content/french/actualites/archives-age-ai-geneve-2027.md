@@ -14,4 +14,4 @@ participants:
     role: "Enseignant"
 ---
 
-Workshop de l'IHEID et de la Section de la mémoire institutionnelle de l’ONU à Genève, organisé par F. Cafiero avec K. Beelen (U. of London), Ben Lee (U. of Washington) et J-P. Moreux (BnF), D. Conceicao et D. Bian (alumni).
+Workshop IHEID & Section de la mémoire institutionnelle - ONU Genève, organisé par F. Cafiero avec K. Beelen (U. of London), Ben Lee (U. of Washington) et J-P. Moreux (BnF), D. Conceicao et D. Bian (alumni).
