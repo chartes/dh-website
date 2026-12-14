@@ -10,7 +10,7 @@ participants:
   - name: "Donghan Bian"
     role: "Alumnus, ENC-PSL/EPITA"
   - name: "Florian Cafiero"
-    role: "Enseignant"
+    role: "Enseignant, coorganisateur"
 ---
 
-Florian Cafiero coorganise avec le CDHM (IHEID) et les Archives de l’ONU ce workshop, qui réunira nos deux alumni, Kaspar Beelen (U. of London), Ben Lee (U. of Washington) et Jean-Philippe Moreux (BnF).
+Workshop du CDHM (IHEID) et de la Section de la mémoire institutionnelle (Bibliothèque et Archives de l’ONU à Genève), avec Kaspar Beelen (U. of London), Ben Lee (U. of Washington) et Jean-Philippe Moreux (BnF).
