@@ -3,6 +3,7 @@ title: "Archives in the Age of AI: From Records to Reliable Knowledge"
 title_lang: "en"
 date: 2027-02-05
 category: "Conférence"
+card_summary_limit: 240
 lieu: "IHEID, Genève"
 participants:
   - name: "Damien Conceicao"
