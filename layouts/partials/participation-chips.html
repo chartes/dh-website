@@ -1,0 +1,28 @@
+{{/* Pastilles des participants d'un encadré d'actualité (accueil, master, actualités).
+     Contexte : la page de l'actu.
+
+     · `card_participants_max` (facultatif) : nombre de pastilles affichées dans
+       l'encadré ; au-delà, une pastille « … » signale la suite, détaillée sur la
+       page de l'actu. Sans ce paramètre, tous les participants sont affichés.
+     · RGAA 9.3 — suite de participants = liste. `.participation-card__participants`
+       fixe déjà display/margin, `list-unstyled` supprime puce et padding par défaut.
+     · RGAA 1.2 / 8.9 — les points de suspension sont masqués aux technologies
+       d'assistance et remplacés par un texte explicite. */}}
+{{ with .Params.participants }}
+{{ $all := . }}
+{{ $max := int ($.Params.card_participants_max | default (len $all)) }}
+<ul class="participation-card__participants list-unstyled">
+  {{ range first $max $all }}
+  {{ $rk := .role | lower | replaceRE "[^a-z0-9]" "" }}
+  <li class="participation-card__chip participation-card__chip--{{ $rk }}">
+    {{ partial "person-name.html" .name }}<em class="participation-card__chip-role">{{ .role }}</em>
+  </li>
+  {{ end }}
+  {{ $rest := sub (len $all) $max }}
+  {{ if gt $rest 0 }}
+  <li class="participation-card__chip participation-card__chip--more">
+    <span aria-hidden="true">…</span><span class="sr-only">et {{ $rest }} {{ cond (gt $rest 1) "autres participants" "autre participant" }}</span>
+  </li>
+  {{ end }}
+</ul>
+{{ end }}

@@ -64,7 +64,6 @@
         {{ $catKey := $category | lower | replaceRE "[éêè]" "e" | replaceRE "[àâ]" "a" | replaceRE "[^a-z0-9-]" "" }}
 
         {{ if .Params.participants }}
-      {{ $cardSummaryLimit := int (.Params.card_summary_limit | default 220) }}
         {{/* Card participation */}}
         <div class="col-md-6 mb-4 d-flex actus-item" data-category="{{ $catKey }}">
           <article class="participation-card participation-card--{{ $catKey }}">
@@ -84,23 +83,8 @@
                 <a href="{{ .Permalink }}">{{ .Title }}</a>
                 {{ end }}
               </h3>
-              {{ with .Params.participants }}
-              <div class="participation-card__participants">
-                {{ range . }}
-                {{ $rk := .role | lower | replaceRE "[^a-z0-9]" "" }}
-                <span class="participation-card__chip participation-card__chip--{{ $rk }}">
-                  {{ partial "person-name.html" .name }}<em class="participation-card__chip-role">{{ .role }}</em>
-                </span>
-                {{ end }}
-              </div>
-              {{ end }}
-              {{/* Certains encadrés contiennent des liens dans leur résumé : éviter plainify/truncate,
-                 qui supprimeraient les liens ou tronqueraient une balise HTML. */}}
-              {{ if .Params.inline_links }}
-                {{ with .Content }}<div class="participation-card__summary participation-card__summary--rich">{{ . }}</div>{{ end }}
-              {{ else }}
-                {{ with .Content }}<p class="participation-card__summary">{{ . | plainify | truncate $cardSummaryLimit }}</p>{{ end }}
-              {{ end }}
+              {{ partial "participation-chips.html" . }}
+              {{ partial "participation-summary.html" . }}
               {{ with .Params.paper_links }}
               <p class="participation-card__summary">
                 {{ range $i, $link := . }}

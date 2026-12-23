@@ -2901,6 +2901,11 @@ a.person-name-link {
     font-weight: 400;
   }
 
+  // Pastille « … » de participation-chips.html (`card_participants_max`) :
+  // pas de séparateur « · » devant, les points de suspension suivent le dernier nom.
+  &__chip + &__chip--more::before { content: none; }
+  &__chip--more { margin-left: 0.3rem; }
+
   &__summary {
     font-size: 0.86rem;
     color: $text-color;
