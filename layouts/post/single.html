@@ -1,58 +1,5 @@
 {{ define "main" }}
 
-<section class="section actu-single">
-  <div class="container">
-    <div class="row">
-      <div class="col-lg-9 mx-auto">
-
-        <header class="actu-single__header">
-          {{ $category := .Params.category | default "publication" }}
-          {{ $catKey := $category | lower | replaceRE "[éêè]" "e" | replaceRE "[^a-z0-9-]" "" }}
-          <div class="actu-single__meta">
-            <span class="actu-single__kind actu-single__kind--{{ $catKey }}">{{ $category | humanize }}</span>
-            {{ with .Params.acronym }}<span class="actu-single__acronym">{{ . }}</span>{{ end }}
-            {{ with .Params.event_tag }}<span class="actu-single__event"><i class="ti-bookmark" aria-hidden="true"></i> {{ . }}</span>{{ end }}
-            <time class="actu-single__date">{{ .Date.Format "2 January 2006" }}</time>
-          </div>
-          {{/* RGAA 9.1 : le <h1> de la page est déjà émis par la bannière (partials/page-header.html).
-               La classe BEM fixe la taille, le rendu est inchangé.
-               RGAA 8.7 : `lang` posé seulement si le frontmatter le déclare (pas de devinette). */}}
-          <h2 class="actu-single__title"{{ with .Params.title_lang }} lang="{{ . }}"{{ end }}>{{ .Title }}</h2>
-          {{/* Sous-titre facultatif (frontmatter `subtitle`). RGAA 9.1 : simple
-               paragraphe, pas un niveau de titre supplémentaire. */}}
-          {{ with .Params.subtitle }}<p class="actu-single__subtitle">{{ . }}</p>{{ end }}
-          {{ with .Params.location }}<p class="actu-single__location"><i class="ti-location-pin" aria-hidden="true"></i> {{ . }}</p>{{ end }}
-          {{/* Signature du billet.
-               RGAA 1.2 : icône décorative, l'information est portée par le texte.
-               RGAA 9.1 / 12.6 : lien vers une fiche existante si disponible ; aucune
-               page « auteur » artificielle n'est créée. La clé est volontairement nommée `author_name` et
-               non `author` : `.Params.Author` réactiverait le lien <a href="author/…">
-               émis par _default/list.html et _default/post.html, qui pointe vers une
-               section inexistante (motif corrigé en RGAA 6.2). */}}
-          {{ with .Params.author_name }}
-          <p class="actu-single__author">
-            <i class="ti-user" aria-hidden="true"></i>
-            <span class="sr-only">Auteur : </span>{{ partial "person-name.html" . }}{{ with $.Params.author_role }}<span class="actu-single__author-role">{{ . }}</span>{{ end }}
-          </p>
-          {{ end }}
-        </header>
-
-        <div class="actu-single__content content">
-          {{ .Content }}
-        </div>
-
-        {{ with .Params.external_url }}
-        <p class="actu-single__external">
-          {{/* RGAA 6.1 / 13.2 : intitulé complété hors contexte, ouverture signalée. */}}
-          <a href="{{ . }}" target="_blank" rel="noopener" class="btn btn-outline-primary">
-            <i class="ti-link" aria-hidden="true"></i> Plus d'informations<span class="sr-only"> sur « {{ $.Title }} » (nouvelle fenêtre)</span>
-          </a>
-        </p>
-        {{ end }}
-
-      </div>
-    </div>
-  </div>
-</section>
+{{ partial "actu-single.html" . }}
 
 {{ end }}

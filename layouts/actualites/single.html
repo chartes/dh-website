@@ -1,0 +1,7 @@
+{{ define "main" }}
+{{/* Les actualités de participation avaient pour repli _default/single.html, dont le
+     corps n'est pas dans `.content` : les puces et les liens du Markdown y étaient
+     effacés par le thème (`ul { list-style-type: none }`, `a { color: inherit }`).
+     Elles prennent la mise en page des billets. */}}
+{{ partial "actu-single.html" . }}
+{{ end }}
