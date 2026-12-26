@@ -56,7 +56,7 @@ hugo --minify && ruby test/seo_test.rb  # vérifie le référencement du site co
 | `hugo.toml` | La configuration principale : domaine, permaliens, paramètres, plugins et options de build. | Il définit le comportement général du site et de sa construction. |
 | `scripts/` | Les scripts Ruby de préparation et de mise à jour des données HAL. | Ils automatisent la génération du registre des personnes et des instantanés de publications. |
 | `test/` | Les tests des scripts Ruby et du référencement. | Ils vérifient la logique de normalisation, de rôles et de statuts HAL, et contrôlent le site construit (sitemap, liens, descriptions). |
-| `.github/workflows/` | Les workflows d'automatisation GitHub Pages et de mise à jour des statuts HAL. | Ils exécutent automatiquement les builds, les tests et les mises à jour planifiées. |
+| `.github/workflows/` | Le workflow GitHub Pages. | Il construit le site, contrôle le référencement et met en ligne à chaque modification de `master`. |
 | `themes/educenter-hugo/` | Le thème Educenter, fourni comme sous-module Git externe. | Il fournit la base graphique et les gabarits génériques du site ; il ne faut pas le modifier directement. |
 | `public/`, `resources/` | Les fichiers générés localement par Hugo. | Ce sont des sorties de build, pas des sources à modifier manuellement. |
 
@@ -98,7 +98,7 @@ commence à cette même rentrée.
 Pour ajouter les statuts des nouvelles notices HAL :
 
 ```sh
-ruby scripts/snapshot_status.rb # ajoute les nouvelles publications HAL dans publications_status.json
+ruby scripts/snapshot_status.rb # ajoute les nouvelles publications HAL dans publication_status.json
 ruby test/scripts_test.rb
 ```
 
@@ -108,9 +108,12 @@ corrections manuelles se font dans `data/personnes.yml` ou avec le champ `overri
 d'une notice. Les dates de fin de rôle sont exclusives : le statut suivant prend
 effet à sa date `from`.
 
-Le workflow `publication-status.yml` exécute ce traitement chaque lundi à 06:17 UTC
-et peut aussi être lancé manuellement. Il ouvre une pull request lorsque le snapshot
-change.
+Seules les personnes de `data/personnes.yml` sont enregistrées dans ce fichier. Les
+co-auteurs extérieurs s'affichent sur la page Publications directement depuis HAL.
+
+Cette mise à jour est manuelle : aucun workflow ne la lance. Sans elle, une nouvelle
+publication apparaît bien sur le site, mais sans statut (enseignant, étudiant, alumni)
+dans le filtre de la page.
 
 ## Particularités à connaître
 

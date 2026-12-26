@@ -23,12 +23,8 @@ if $PROGRAM_NAME == __FILE__
   File.write(snapshot_path, JSON.pretty_generate(result.keys.sort.each_with_object({}) { |id, map| map[id] = result[id] }) + "\n")
 
   puts "Publications traitées : #{metrics['processed']}"
-  puts "Auteurs non identifiés : #{metrics['unknown_authors'].length}"
-  puts "Noms non identifiés les plus fréquents :"
-  frequencies = Hash.new(0)
-  metrics["unknown_authors"].each { |name| frequencies[name] += 1 }
-  frequencies.sort_by { |name, count| [-count, name] }.first(20).each do |name, count|
-    puts "  #{count}\t#{name}"
+  metrics["without_member"].each do |id|
+    puts "Aucune personne du master parmi les auteurs, notice ignorée : #{id}"
   end
   metrics["date_fallbacks"].each do |id|
     puts "Date HAL absente, utilisation de l'année au 01-01 : #{id}"

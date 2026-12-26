@@ -2,7 +2,8 @@
 
 {{/* ── Construction de la requête HAL ──
      - Pour chaque membre de l'équipe avec un `idhal` renseigné : requête sur authIdHal_s (sans bruit).
-     - Pour les autres : fallback sur authFullName_t (avec risque d'homonymes).
+     - Pour les autres : nom exact (authFullName_s) ; restent possibles les homonymes parfaits,
+       donc renseigner `idhal` dans la fiche dès qu'il existe.
      - Étudiants et alumni avec `idhal` : voir plus bas.
      Les clauses sont combinées en OR. */}}
 {{ $teachers := where site.RegularPages "Type" "teacher" }}
@@ -21,7 +22,7 @@
   {{ $clauses = $clauses | append (printf "authIdHal_s:(%s)" (delimit $ids " OR ")) }}
 {{ end }}
 {{ if $names }}
-  {{ $clauses = $clauses | append (printf "authFullName_t:(%s)" (delimit $names " OR ")) }}
+  {{ $clauses = $clauses | append (printf "authFullName_s:(%s)" (delimit $names " OR ")) }}
 {{ end }}
 
 {{/* ── Étudiants et alumni (data/personnes.yml) repérés dans HAL, hors équipe : idHAL ou,

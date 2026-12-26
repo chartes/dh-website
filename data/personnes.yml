@@ -1175,6 +1175,7 @@ philippe-pons:
   roles:
   - status: professor
     from: '2025-09-01'
+  idhal: ppons
 pia-de-ladoucette:
   id: pia-de-ladoucette
   name: Pia de Ladoucette
