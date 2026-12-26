@@ -52,7 +52,7 @@
                   </li>
                   {{ end }}
                 </ul>
-                <h2 class="h4 card-title"><a href="{{ .Permalink }}">{{ .Title }}</a></h2>
+                <h2 class="h4 card-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
                 {{/* RGAA 8.2 / 8.9 / 9.4 — le chapeau des billets est saisi en citation
                      markdown (« > … ») : `.Summary` renvoyait donc <blockquote><p>…</p></blockquote>
                      à l'intérieur d'un <p>, imbrication que le parseur HTML refuse (le <p> est
@@ -62,7 +62,7 @@
                      chapeau redevient un simple paragraphe `.card-text`. Le contenu
                      rédactionnel n'est pas modifié. */}}
                 <p class="card-text">{{ .Summary | truncate 100 | replaceRE `</?(?:p|blockquote)(?:\s[^>]*)?>` "" | strings.TrimSpace | safeHTML }}</p>
-                <a href="{{ .Permalink }}" class="btn btn-primary btn-sm">{{ i18n "read_more" }}</a>
+                <a href="{{ .RelPermalink }}" class="btn btn-primary btn-sm">{{ i18n "read_more" }}</a>
               </div>
             </article>
           </div>

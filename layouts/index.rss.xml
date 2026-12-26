@@ -1,0 +1,28 @@
+{{- /* Flux RSS du site. Le gabarit interne de Hugo y versait toutes les pages, fiches
+      d'enseignants comprises (datées de l'an 1) : on ne garde que les billets et les
+      actualités.
+      La `date` d'une actualité est celle de l'événement. Si elle est à venir, on donne
+      la date de dernière modification : un pubDate futur est ignoré ou mal classé. */ -}}
+{{- $pages := where site.RegularPages "Type" "in" (slice "post" "actualites" "event") -}}
+{{- $pages = first (site.Config.Services.RSS.Limit | default 30) $pages.ByDate.Reverse -}}
+{{ printf "<?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"yes\"?>" | safeHTML }}
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>{{ site.Title }}</title>
+    <link>{{ .Permalink }}</link>
+    <description>{{ site.Params.description }}</description>
+    <language>fr-fr</language>
+    {{ with .OutputFormats.Get "RSS" }}<atom:link href="{{ .Permalink }}" rel="self" type="application/rss+xml" />{{ end }}
+    {{- range $pages }}
+    {{- $date := .Date }}
+    {{- if and (.Date.After now) (not .Lastmod.IsZero) }}{{ $date = .Lastmod }}{{ end }}
+    <item>
+      <title>{{ .Title }}</title>
+      <link>{{ .Permalink }}</link>
+      <pubDate>{{ $date.Format "Mon, 02 Jan 2006 15:04:05 -0700" | safeHTML }}</pubDate>
+      <guid>{{ .Permalink }}</guid>
+      <description>{{ partial "seo/description.html" . }}</description>
+    </item>
+    {{- end }}
+  </channel>
+</rss>

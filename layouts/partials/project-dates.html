@@ -1,0 +1,10 @@
+{{- /* Période d'un projet : « 2024–2028 », ou « 2024–en cours » sans date de fin.
+      Partagé par la tuile (project-card.html) et la fiche (projects/single.html). */ -}}
+{{- $dates := "" -}}
+{{- with .Params.date_start }}{{ $dates = printf "%v" . }}{{ end -}}
+{{- with .Params.date_end -}}
+  {{- if $dates }}{{ $dates = printf "%s–%v" $dates . }}{{ else }}{{ $dates = printf "%v" . }}{{ end -}}
+{{- else -}}
+  {{- if $dates }}{{ $dates = printf "%s–en cours" $dates }}{{ end -}}
+{{- end -}}
+{{- return $dates -}}

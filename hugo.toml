@@ -1,8 +1,9 @@
-# ⚠ Ce domaine est celui réellement servi. Il n'affecte pas les liens internes
-# (`relativeURLs = true` les rend tous relatifs, le site continue donc de
-# fonctionner sous n'importe quel préfixe), mais il conditionne les URL
-# ABSOLUES exigées par les robots des réseaux sociaux : `og:image`, `og:url`
-# et `rel="canonical"` (cf. layouts/partials/head.html).
+# ⚠ Ce domaine est celui réellement servi. Il conditionne toutes les URL ABSOLUES :
+# sitemap, robots.txt, flux RSS, `rel="canonical"`, `og:url`, `og:image` et données
+# structurées. Il n'affecte pas les liens internes : `relativeURLs = true` les rend
+# relatifs, à condition que les gabarits emploient `.RelPermalink`, `relURL` ou
+# `relLangURL` (jamais `.Permalink` ni `absURL`, qui sortent en absolu).
+# ⚠ Ne pas redéclarer cette clé dans config/_default/hugo.toml, qui est prioritaire.
 baseURL = "https://hn.chartes.psl.eu/"
 canonifyURLs = true
 relativeURLs = true
@@ -14,6 +15,14 @@ title = "Digital humanities @ Chartes"
 # semaine prochaine…). ⚠ Doit rester AVANT la première table [..] : placée plus
 # bas, la clé devient un paramètre de cette table et Hugo l'ignore.
 buildFuture = true
+# Référencement : produit /robots.txt (layouts/robots.txt), qui annonce le sitemap.
+enableRobotsTXT = true
+# Date de dernière modification lue dans git (cf. [frontmatter] ci-dessous).
+# ⚠ Exige un clone complet : `fetch-depth: 0` dans .github/workflows/hugo.yml.
+enableGitInfo = true
+# Pas de pages /tags/ ni /categories/ (simples index d'étiquettes, sans lien entrant) ;
+# les pages de chaque étiquette, elles, sont conservées.
+disableKinds = ["taxonomy"]
 theme = "educenter-hugo"
 disableLanguages = ["en"]
 
@@ -25,27 +34,43 @@ teacher = "/equipe/:slug/"
 event = "/conferences/:slug/"
 projects = "/projets/:slug/"
 
+############################# Dates ##################################
+# `lastmod` alimente le sitemap. On écarte `date` : pour une actualité, c'est la date
+# de l'ÉVÉNEMENT, souvent future, et un lastmod dans le futur discrédite le sitemap.
+[frontmatter]
+lastmod = ["lastmod", ":git"]
+
+############################# Flux RSS ###############################
+[services.rss]
+limit = 30
+
+############################# Étiquettes #############################
+# Pages de navigation sans contenu propre : hors sitemap et hors index, mais leurs
+# liens restent suivis (cf. layouts/partials/head.html et layouts/sitemap.xml).
+[[cascade]]
+[cascade.params]
+noindex = true
+[cascade.target]
+kind = "term"
+
 
 #################### default parameters ################################
 [params]
 logo = "images/logo-enc-psl-blanc.png"
 # Meta data
-description = "Le site web du master DH de l'École nationale des chartes"
+# Repli des pages sans description propre (cf. layouts/partials/seo/description.html).
+description = "Le site du master Humanités numériques de l'École nationale des chartes - PSL : formation, équipe, projets de recherche, publications et actualités."
+# Fin du <title> de toutes les pages sauf l'accueil : « Équipe enseignante — Master HN - … ».
+# Le nom affiché sur le site reste `title`, en tête de ce fichier.
+seo_suffix = "Master HN - École nationale des chartes - PSL"
+# Jeton public de la Google Search Console (balise posée sur l'accueil par head.html).
+# ⚠ À conserver : sans lui, l'accès à la Search Console est perdu.
+google_site_verification = "gz4IYbebOReoyqYRQfpB8whx273dbaRxY-b-vGuAd8w"
 author = "École nationale des chartes-PSL" #
 # Aperçu par défaut lors du partage sur les réseaux sociaux (og:image).
 # Surchargeable page par page avec `og_image` / `og_image_alt` dans le
 # frontmatter, ou à défaut par le champ `image` du billet.
 # Format attendu par les grandes cartes : 1200 × 630 (ratio 1,91:1).
-# Origine absolue du site, pour les seules URL que les robots des réseaux
-# sociaux exigent absolues : og:url, og:image et rel="canonical".
-# ⚠ Doit rester identique à `baseURL` ci-dessus. Cette duplication est
-# imposée par `relativeURLs = true` : sous cette option, `.Permalink`,
-# `absURL` et `site.BaseURL` renvoient tous du relatif, et il n'existe aucun
-# moyen de relire la valeur brute de `baseURL` depuis un gabarit.
-# (L'alternative serait `relativeURLs = false`, qui rendrait absolus les
-# liens internes des 142 pages — le site ne serait alors plus servable sous
-# un autre préfixe que celui-ci.)
-site_url = "https://hn.chartes.psl.eu"
 og_image = "images/og/default.jpg"
 og_image_alt = "Bannière du master Humanités numériques de l'École nationale des chartes – PSL"
 # contact info

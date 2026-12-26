@@ -1,5 +1,6 @@
 ---
 title: "Événements du master"
+seo_description: "Journée d'étude annuelle et semaine de hackathons en IA pour les SHS : les événements du master Humanités numériques de l'École nationale des chartes - PSL."
 url: "/evenements/"
 aliases:
   - "/journee-etude/"

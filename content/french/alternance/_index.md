@@ -1,6 +1,9 @@
 ---
 title: "Alternance et stage"
 draft: false
+# Page incomplète (« À compléter ») : hors des moteurs et du sitemap en attendant.
+# Retirer cette ligne une fois le rythme, les contrats et les conventions renseignés.
+noindex: true
 bg_image: "images/backgrounds/page-title.jpg"
 description: "Alternance, stages et insertion professionnelle dans le Master Humanités numériques de l'École nationale des chartes – PSL."
 ---

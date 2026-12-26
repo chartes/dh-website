@@ -1,19 +1,15 @@
 ######################## default configuration ####################
-baseURL = "/"
-title = "Digital humanities @ Chartes"
-theme = "educenter-hugo"
+# ⚠ Ce fichier est PRIORITAIRE sur le hugo.toml de la racine : une clé présente dans
+# les deux prend la valeur écrite ici. Ne jamais y remettre `baseURL` : la valeur
+# « / » héritée du thème y a longtemps écrasé l'adresse réelle du site, et rendait
+# relatives toutes les URL du sitemap et du flux RSS, donc inutilisables par les
+# moteurs de recherche. `test/seo_test.rb` bloque la mise en ligne si cela revient.
 # Default time zone for time stamps; use any valid tz database name: https://en.wikipedia.org/wiki/List_of_tz_database_time_zones#List
-timeZone = "America/New_York"
+timeZone = "Europe/Paris"
 # post pagination
 pagination.pagerSize = 6 # see https://gohugo.io/extras/pagination/
 # post excerpt
 summaryLength = 10 # see https://gohugo.io/content-management/excerpts/
-# google analytics
-googleAnalytics = "UA-123456-78" # example: UA-123456-78, for more info, read the article https://support.google.com/analytics/answer/1008080?hl=en
-# disable language
-disableLanguages = [
-  "en",
-] # example: ["fr"] for disable french language. see https://gohugo.io/content-management/multilingual/
 hasCJKLanguage = false #  If hasCJKLanguage true, auto-detect Chinese/Japanese/Korean Languages in the content. see: https://gohugo.io/getting-started/configuration/#hascjklanguage
 
 [services.disqus]

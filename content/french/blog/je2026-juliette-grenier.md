@@ -9,7 +9,7 @@ event_tag: "Journée d'étude HN 2026"
 author_m1: "Mathieu Rivière"
 subject_m2: "Juliette Grenier"
 poster_title: "Sailing in the Wind: Preliminary Analyses of Slave Ship Routes in the Early 18th Century"
-image: "images/blog/je2026/juliette-grenier/image1_JG.png"
+image: "images/blog/je2026/juliette-grenier/image1_JG.jpg"
 type: "post"
 ---
 
@@ -26,7 +26,7 @@ Car le corpus étudié est très riche : ce sont des journaux de bord (*logbooks
 
 Toutefois, ces journaux de bord sont des sources du XVIIIe siècle, en français moderne, de plusieurs dizaines de pages étant donné qu'une traversée de l'Atlantique durait un à deux mois et que le voyage complet depuis l'Europe vers l'Afrique, puis les colonies américaines et le retour en Europe 4 à 6 mois. Elle a d'abord sélectionné une vingtaine de navires à partir des sources en utilisant les journaux de bord aux entrées les plus fréquentes et les plus riches. Juliette Grenier a donc développé une chaîne de traitement semi-automatique depuis l'océrisation jusqu'aux cartes.
 
-![Folio d'un journal de bord manuscrit de juin 1735](/images/blog/je2026/juliette-grenier/image1_JG.png)
+![Folio d'un journal de bord manuscrit de juin 1735](/images/blog/je2026/juliette-grenier/image1_JG.jpg)
 
 <details class="figure-desc">
 <summary>Description de la figure</summary>
@@ -90,7 +90,7 @@ L’ouest reste partout minoritaire, sous une quinzaine d’occurrences.
 
 Plusieurs faits significatifs ont été observés : d'abord les vents sont globalement favorables aux navires traversant l'Atlantique d'est en ouest puisqu'ils sont majoritairement d'est. Toutefois certains navires ont une part importante de vent de sud si leur zone de départ se situe dans le golfe de Guinée ou sur la côte angolaise. Ce constat est vérifié par les travaux météorologiques, qui expliquent un tel vent. Juliette Grenier note que les négriers prennent ce vent de travers, leur permettant ainsi de remonter vers l'Atlantique nord pour rejoindre les trajectoires des navires partis depuis le Sénégal. Cette convergence des tracés se fait pourtant à quelques centaines de kilomètres à l'est des Antilles, une dizaine de jours avant de les rejoindre. C'est ici qu'un choix semble être fait par les capitaines pour atteindre les îles françaises : deux voies existent, l'une par le sud des Antilles, passant par la Martinique et caractérisée par un vent de nord, l'autre par le nord des Antilles, au-dessus de l'île de Saint-Domingue, voie caractérisée par des vents d'est et de sud.
 
-![Deux voies possibles pour rejoindre les Antilles françaises](/images/blog/je2026/juliette-grenier/image4_JG.png)
+![Deux voies possibles pour rejoindre les Antilles françaises](/images/blog/je2026/juliette-grenier/image4_JG.jpg)
 
 <details class="figure-desc">
 <summary>Description de la figure</summary>

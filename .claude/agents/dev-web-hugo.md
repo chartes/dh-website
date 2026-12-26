@@ -19,10 +19,14 @@ Tu es le développeur web référent du dépôt `chartes/dh-website`.
   répertoire projet de même chemin relatif (`layouts/...`, `assets/...`) puis l'éditer.
 - Surcharges déjà en place : `layouts/` (index, partials header/footer/page-header, gabarits de
   section) et `assets/scss/_typography.scss` + `assets/scss/_variables.scss`.
-- Config : `hugo.toml` (racine, prioritaire) + `config/_default/*.toml` + `i18n/fr.yaml`.
+- Config : `hugo.toml` (racine) + `config/_default/*.toml` + `i18n/fr.yaml`.
+  ⚠️ `config/_default/hugo.toml` est **prioritaire** sur la racine : ne jamais y déclarer `baseURL`.
   Site **monolingue français** (`disableLanguages = ["en"]`).
 - Déploiement : `.github/workflows/hugo.yml` → `hugo --minify` → GitHub Pages.
-  `baseURL = "https://chartes.github.io/dh-website/"` avec `relativeURLs = true`.
+  `baseURL = "https://hn.chartes.psl.eu/"` avec `relativeURLs = true`. Liens internes en
+  `.RelPermalink` / `relURL` / `relLangURL` ; `.Permalink` et `absURL` seulement pour les URL
+  absolues (sitemap, canonique, Open Graph, JSON-LD).
+- Référencement : `layouts/partials/seo/`, contrôlé par `test/seo_test.rb` avant mise en ligne.
 - Front : Bootstrap 4 (jQuery), plugins slick / venobox / filterizr / themify-icons servis depuis
   `themes/educenter-hugo/static/plugins/`.
 

@@ -610,7 +610,7 @@
     <div class="row">
       {{ range $teachers }}
       <div class="col-lg-2 col-md-3 col-sm-4 col-6 mb-4">
-        <a href="{{ .Permalink }}" class="person-card person-card--link">
+        <a href="{{ .RelPermalink }}" class="person-card person-card--link">
           <div class="person-card__photo">
             {{ if .Params.image }}
             {{/* Le nom est déjà repris en texte dans .person-card__name : la photo est
@@ -845,7 +845,7 @@
               {{ if .Params.external_url }}
               <a href="{{ .Params.external_url }}" target="_blank" rel="noopener">{{ .Title }}<span class="sr-only"> (nouvelle fenêtre)</span></a>
               {{ else }}
-              <a href="{{ .Permalink }}">{{ .Title }}</a>
+              <a href="{{ .RelPermalink }}">{{ .Title }}</a>
               {{ end }}
             </h3>
             {{ partial "participation-chips.html" . }}
@@ -873,7 +873,7 @@
               {{ if .Params.external_url }}
               <a href="{{ .Params.external_url }}" target="_blank" rel="noopener">{{ .Title }}<span class="sr-only"> (nouvelle fenêtre)</span></a>
               {{ else }}
-              <a href="{{ .Permalink }}">{{ .Title }}</a>
+              <a href="{{ .RelPermalink }}">{{ .Title }}</a>
               {{ end }}
             </h3>
             {{ with .Content }}<p class="billet-card__summary">{{ . | plainify | truncate 240 }}</p>{{ end }}

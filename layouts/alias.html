@@ -8,14 +8,16 @@
      · RGAA 13.1 — la redirection reste IMMÉDIATE (délai 0), seul cas où une
        redirection par <meta http-equiv="refresh"> est conforme (test 13.1.2).
        Un lien de repli est fourni pour les agents utilisateurs qui n'appliquent
-       pas la redirection automatique. */}}
+       pas la redirection automatique.
+
+     Référencement : pas de `noindex` ici. Combiné à une redirection, il demande aux
+     moteurs d'oublier l'ancienne adresse SANS reporter ses liens sur la nouvelle. */}}
 <!DOCTYPE html>
 <html lang="{{ with site.LanguageCode }}{{ . }}{{ else }}fr{{ end }}">
   <head>
     <meta charset="utf-8">
     <title>Page déplacée — {{ site.Title }}</title>
     <link rel="canonical" href="{{ .Permalink }}">
-    <meta name="robots" content="noindex">
     <meta http-equiv="refresh" content="0; url={{ .Permalink }}">
   </head>
   <body>

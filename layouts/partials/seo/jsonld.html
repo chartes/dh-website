@@ -1,0 +1,120 @@
+{{- /* Données structurées schema.org (JSON-LD), lues par les moteurs de recherche.
+      Invisible à l'écran. Contexte : dict "page" <page> "url" <canonique> "description" <texte>
+      "image" <URL absolue>.
+
+      Règle : n'écrire que des faits présents sur la page. ⚠ Jamais d'adresse courriel ici :
+      ce bloc est du texte clair, donc moissonnable (cf. partials/mailto-protege.html). */ -}}
+{{- $page := .page -}}
+{{- $p := $page.Params -}}
+{{- $accueil := "/" | absURL -}}
+{{- $ecole := dict
+  "@type" "CollegeOrUniversity"
+  "@id" (printf "%s#ecole" $accueil)
+  "name" "École nationale des chartes - PSL"
+  "url" "https://www.chartes.psl.eu/"
+  "address" (dict "@type" "PostalAddress" "streetAddress" "65 rue de Richelieu" "postalCode" "75002" "addressLocality" "Paris" "addressCountry" "FR")
+  "parentOrganization" (dict "@type" "CollegeOrUniversity" "name" "Université PSL" "url" "https://www.psl.eu/")
+-}}
+{{- $refEcole := dict "@id" (printf "%s#ecole" $accueil) -}}
+{{- $graphe := slice $ecole -}}
+
+{{- if $page.IsHome -}}
+  {{- $graphe = $graphe | append (dict
+    "@type" "WebSite"
+    "@id" (printf "%s#site" $accueil)
+    "url" $accueil
+    "name" site.Title
+    "alternateName" site.Params.seo_suffix
+    "description" .description
+    "inLanguage" "fr"
+    "publisher" $refEcole
+  ) -}}
+{{- else if eq $page.Section "master" -}}
+  {{- $graphe = $graphe | append (dict
+    "@type" "EducationalOccupationalProgram"
+    "name" $page.Title
+    "url" .url
+    "description" .description
+    "educationalProgramMode" "full-time"
+    "timeToComplete" "P2Y"
+    "inLanguage" "fr"
+    "provider" (slice $refEcole
+      (dict "@type" "CollegeOrUniversity" "name" "École normale supérieure - PSL")
+      (dict "@type" "CollegeOrUniversity" "name" "École pratique des hautes études - PSL")
+      (dict "@type" "CollegeOrUniversity" "name" "École des hautes études en sciences sociales"))
+  ) -}}
+{{- else if and $page.IsPage (eq $page.Type "teacher") -}}
+  {{- $personne := dict "@type" "Person" "name" $page.Title "url" .url -}}
+  {{- with $p.course }}{{ $personne = merge $personne (dict "jobTitle" .) }}{{ end -}}
+  {{- with $p.institution }}{{ $personne = merge $personne (dict "affiliation" (dict "@type" "Organization" "name" .)) }}{{ end -}}
+  {{- with $p.disciplines }}{{ $personne = merge $personne (dict "knowsAbout" .) }}{{ end -}}
+  {{- if $p.image }}{{ $personne = merge $personne (dict "image" .image) }}{{ end -}}
+  {{- $profils := slice -}}
+  {{- with $p.website }}{{ $profils = $profils | append . }}{{ end -}}
+  {{- with $p.idhal }}{{ $profils = $profils | append (printf "https://cv.hal.science/%s" .) }}{{ end -}}
+  {{- with $p.scholar_id }}{{ $profils = $profils | append (printf "https://scholar.google.com/citations?user=%s" .) }}{{ end -}}
+  {{- with $profils }}{{ $personne = merge $personne (dict "sameAs" (uniq .)) }}{{ end -}}
+  {{- $graphe = $graphe | append (dict "@type" "ProfilePage" "url" .url "inLanguage" "fr" "mainEntity" $personne) -}}
+{{- else if and $page.IsPage (eq $page.Type "projects") -}}
+  {{- $projet := dict "@type" "ResearchProject" "name" $page.Title "url" .url "description" .description -}}
+  {{- with $p.porteur -}}
+    {{- $membres := slice -}}
+    {{- range (cond (reflect.IsSlice .) . (slice .)) }}{{ $membres = $membres | append (dict "@type" "Person" "name" .) }}{{ end -}}
+    {{- $projet = merge $projet (dict "member" $membres) -}}
+  {{- end -}}
+  {{- with $p.funding }}{{ $projet = merge $projet (dict "funder" (dict "@type" "Organization" "name" .)) }}{{ end -}}
+  {{- with $p.external_url }}{{ $projet = merge $projet (dict "sameAs" .) }}{{ end -}}
+  {{- with $p.tags }}{{ $projet = merge $projet (dict "keywords" .) }}{{ end -}}
+  {{- $graphe = $graphe | append $projet -}}
+{{- else if and $page.IsPage (in (slice "post" "actualites" "event") $page.Type) -}}
+  {{- $article := dict
+    "@type" (cond (eq $page.Type "post") "BlogPosting" "NewsArticle")
+    "headline" $page.Title
+    "url" .url
+    "mainEntityOfPage" .url
+    "description" .description
+    "image" .image
+    "inLanguage" "fr"
+    "publisher" $refEcole
+  -}}
+  {{- with $p.author_name | default $p.author_m1 -}}
+    {{- $article = merge $article (dict "author" (dict "@type" "Person" "name" .)) -}}
+  {{- else -}}
+    {{- $article = merge $article (dict "author" $refEcole) -}}
+  {{- end -}}
+  {{- if not $page.Lastmod.IsZero }}{{ $article = merge $article (dict "dateModified" ($page.Lastmod.Format "2006-01-02T15:04:05Z07:00")) }}{{ end -}}
+  {{- if eq $page.Type "post" -}}
+    {{- $article = merge $article (dict "datePublished" ($page.Date.Format "2006-01-02")) -}}
+  {{- else if in (slice "conférence" "compétition" "formation" "hackathon") (lower ($p.category | default "conférence")) -}}
+    {{- /* `date` est ici celle de l'ÉVÉNEMENT, pas celle de la mise en ligne : on ne la
+          donne pas comme date de publication. L'École y participe le plus souvent sans
+          l'organiser : l'événement est donc le SUJET de l'article (`about`). */ -}}
+    {{- $evenement := dict "@type" "Event" "name" $page.Title "startDate" ($page.Date.Format "2006-01-02") "description" .description -}}
+    {{- with $p.date_end }}{{ $evenement = merge $evenement (dict "endDate" ((time .).Format "2006-01-02")) }}{{ end -}}
+    {{- with $p.external_url }}{{ $evenement = merge $evenement (dict "url" .) }}{{ end -}}
+    {{- with $p.lieu | default $p.location -}}
+      {{- if in (slice "online" "en ligne") (lower .) -}}
+        {{- $evenement = merge $evenement (dict
+          "eventAttendanceMode" "https://schema.org/OnlineEventAttendanceMode"
+          "location" (dict "@type" "VirtualLocation" "url" ($p.external_url | default $page.Permalink))) -}}
+      {{- else -}}
+        {{- $evenement = merge $evenement (dict "location" (dict "@type" "Place" "name" . "address" .)) -}}
+      {{- end -}}
+    {{- end -}}
+    {{- $article = merge $article (dict "about" $evenement) -}}
+  {{- end -}}
+  {{- $graphe = $graphe | append $article -}}
+{{- end -}}
+
+{{- /* Fil d'Ariane : remplace l'URL brute dans les résultats de recherche. */ -}}
+{{- if not $page.IsHome -}}
+  {{- $fil := slice (dict "@type" "ListItem" "position" 1 "name" "Accueil" "item" $accueil) -}}
+  {{- range $page.Ancestors.Reverse -}}
+    {{- if and (not .IsHome) .Permalink -}}
+      {{- $fil = $fil | append (dict "@type" "ListItem" "position" (add (len $fil) 1) "name" .Title "item" .Permalink) -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $fil = $fil | append (dict "@type" "ListItem" "position" (add (len $fil) 1) "name" $page.Title "item" .url) -}}
+  {{- $graphe = $graphe | append (dict "@type" "BreadcrumbList" "itemListElement" $fil) -}}
+{{- end -}}
+<script type="application/ld+json">{{ dict "@context" "https://schema.org" "@graph" $graphe | jsonify | safeJS }}</script>

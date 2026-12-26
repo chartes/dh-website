@@ -40,7 +40,7 @@
       <nav class="navbar navbar-expand-xl navbar-dark p-0" aria-label="Navigation principale">
         {{/* RGAA 6.1 — le nom accessible du lien porte la destination ; l'image
              est alors décorative (Alt "") pour ne pas doubler l'intitulé. */}}
-        <a class="navbar-brand" href="{{ site.BaseURL | relLangURL }}" aria-label="{{ site.Title }} — retour à l’accueil">
+        <a class="navbar-brand" href="{{ "" | relLangURL }}" aria-label="{{ site.Title }} — retour à l’accueil">
           {{ partial "image.html" (dict "Src" site.Params.logo "Alt" "" "Class" "img-fluid") }}
         </a>
         <button class="navbar-toggler rounded-0" type="button" data-toggle="collapse" data-target="#navigation"
@@ -62,7 +62,7 @@
               </a>
               <div class="dropdown-menu">
                 {{ range .Children }}
-                <a class="dropdown-item" href="{{ .URL | absLangURL }}">{{ .Name }}</a>
+                <a class="dropdown-item" href="{{ .URL | relLangURL }}">{{ .Name }}</a>
                 {{ end }}
               </div>
             </li>
@@ -74,7 +74,7 @@
                  quelles. On normalise donc les deux côtés avant de comparer. */}}
             {{ $courante := eq (path.Clean (strings.TrimPrefix "/" .URL)) (path.Clean (strings.TrimPrefix "/" $.RelPermalink)) }}
             <li class="nav-item">
-              <a class="nav-link" href="{{ .URL | absLangURL }}"{{ if $courante }} aria-current="page"{{ end }}>{{ .Name }}</a>
+              <a class="nav-link" href="{{ .URL | relLangURL }}"{{ if $courante }} aria-current="page"{{ end }}>{{ .Name }}</a>
             </li>
             {{ end }}
             {{ end }}
@@ -94,10 +94,10 @@
             {{ range $siteLanguages }}
             {{ if eq $translation.Lang .Lang }}
             {{ if eq $pageLang .Lang}}
-            <option value="{{ $translation.Permalink }}" selected>{{ .LanguageName }}
+            <option value="{{ $translation.RelPermalink }}" selected>{{ .LanguageName }}
             </option>
             {{ else }}
-            <option value="{{ $translation.Permalink }}">{{ .LanguageName }}</option>
+            <option value="{{ $translation.RelPermalink }}">{{ .LanguageName }}</option>
             {{ end }}
             {{ end }}
             {{ end }}

@@ -1,5 +1,7 @@
 ---
 title: "O.D.I.L. : Objet Detection for Illuminations"
+slug: "odil"
+aliases: ["/projets/o.d.i.l.-objet-detection-for-illuminations/"]
 type: "projects"
 draft: false
 image: "images/projects/odil.jpg"

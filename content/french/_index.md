@@ -1,5 +1,8 @@
 ---
 title: "Master Humanités numériques"
+# Titre et description pour les moteurs de recherche ; non affichés sur la page.
+seo_title: "Master Humanités numériques - École nationale des chartes - PSL"
+seo_description: "Master recherche PSL en humanités numériques : sciences humaines, informatique, intelligence artificielle et sciences des données. Formation, équipe et projets."
 subtitle: "Sciences de la donnée pour les humanités"
 hero_image: "images/banniere.jpg"
 hero_intro: "Un master Recherche PSL à la croisée des sciences humaines, de l'informatique, de l'intelligence artificielle et des sciences des données. Délivré par l'ENC, l'ENS, l'EPHE et l'EHESS."

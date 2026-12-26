@@ -5,7 +5,11 @@
      · 8.3  — langue par défaut explicite, repli sur "fr" plutôt que "en-US" ;
      · 12.7 — lien d'accès rapide au contenu, visible uniquement à la prise de focus ;
      · 9.2 / 12.6 — landmark <main> englobant le titre de page et le contenu.
-     Aucun de ces ajouts n'a d'effet visuel tant que l'on ne navigue pas au clavier. */}}
+     Aucun de ces ajouts n'a d'effet visuel tant que l'on ne navigue pas au clavier.
+
+     Référencement : `data-nosnippet` sur le module de navigation à la main, dont le
+     texte précède le contenu de toutes les pages et ne doit pas servir d'extrait
+     dans les résultats de recherche. */}}
 <!DOCTYPE html>
 <html lang="{{ with site.LanguageCode }}{{ . }}{{ else }}fr{{ end }}">
 {{- partial "head.html" . -}}
@@ -13,7 +17,7 @@
 <body>
 	{{- partial "preloader.html" . -}}
 	<a class="skip-link" href="#contenu">Aller au contenu principal</a>
-	<section class="hand-scroll" data-hand-scroll data-collapsed="true" aria-labelledby="hand-scroll-title">
+	<section class="hand-scroll" data-nosnippet data-hand-scroll data-collapsed="true" aria-labelledby="hand-scroll-title">
 		<button type="button" class="hand-scroll__close" data-hand-scroll-close aria-label="Réduire le contrôle caméra" title="Réduire le contrôle caméra">
 			<span aria-hidden="true">×</span>
 		</button>
@@ -29,7 +33,7 @@
 	</section>
 	<canvas class="hand-scroll__trail" data-hand-scroll-trail aria-hidden="true"></canvas>
 	<div class="hand-scroll__cursor" data-hand-scroll-cursor aria-hidden="true"></div>
-	<div class="hand-scroll-help" data-hand-scroll-help hidden role="dialog" aria-modal="true" aria-labelledby="hand-scroll-help-title">
+	<div class="hand-scroll-help" data-nosnippet data-hand-scroll-help hidden role="dialog" aria-modal="true" aria-labelledby="hand-scroll-help-title">
 		<div class="hand-scroll-help__panel">
 			<button type="button" class="hand-scroll-help__close" data-hand-scroll-help-close aria-label="Fermer les instructions" title="Fermer les instructions">×</button>
 			<h2 id="hand-scroll-help-title">Quels gestes utiliser ?</h2>

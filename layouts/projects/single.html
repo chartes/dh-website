@@ -1,0 +1,57 @@
+{{/* Fiche d'un projet. Avant ce gabarit, le repli _default/single.html n'affichait que
+     l'image et « Date : 01 Jan, 0001 » : ni porteur, ni financement, ni lien.
+
+     Mêmes composants que les billets et actualités (partials/actu-single.html) : aucun
+     style nouveau. Le texte de présentation est le corps du fichier Markdown du projet
+     (content/french/projects/…) ; tant qu'il est vide, seules les métadonnées sortent. */}}
+{{ define "main" }}
+<section class="section actu-single">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-9 mx-auto">
+
+        <header class="actu-single__header">
+          <div class="actu-single__meta">
+            <span class="actu-single__kind">{{ if eq .Params.status "passe" }}Projet passé{{ else }}Projet en cours{{ end }}</span>
+            {{ with .Params.funding }}<span class="actu-single__acronym"><span class="sr-only">Financement : </span>{{ . }}</span>{{ end }}
+            {{ with partial "project-dates.html" . }}<span class="actu-single__date">{{ . }}</span>{{ end }}
+          </div>
+          {{/* RGAA 9.1 : le <h1> de la page est déjà émis par la bannière (partials/page-header.html). */}}
+          <h2 class="actu-single__title">{{ .Title }}</h2>
+          {{ with .Params.porteur }}
+          <p class="actu-single__author">
+            <i class="ti-user" aria-hidden="true"></i>
+            <span class="sr-only">Porté par : </span>
+            {{- if reflect.IsSlice . }}{{ range $i, $name := . }}{{ if $i }} &amp; {{ end }}{{ partial "person-name.html" $name }}{{ end }}{{ else }}{{ partial "person-name.html" . }}{{ end }}
+          </p>
+          {{ end }}
+        </header>
+
+        <div class="actu-single__content content">
+          {{/* RGAA 1.2 : illustration décorative, le titre du projet est affiché au-dessus. */}}
+          {{ with .Params.image }}{{ partial "image.html" (dict "Src" . "Alt" "" "Class" "img-fluid") }}{{ end }}
+          {{ .Content }}
+        </div>
+
+        {{ with .GetTerms "tags" }}
+        <ul class="project-card__tags">
+          {{ range . }}
+          <li class="project-card__tag"><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>
+          {{ end }}
+        </ul>
+        {{ end }}
+
+        {{ with .Params.external_url }}
+        <p class="actu-single__external">
+          {{/* RGAA 6.1 / 13.2 : intitulé complété hors contexte, ouverture signalée. */}}
+          <a href="{{ . }}" target="_blank" rel="noopener" class="btn btn-outline-primary">
+            <i class="ti-link" aria-hidden="true"></i> Plus d'informations<span class="sr-only"> sur « {{ $.Title }} » (nouvelle fenêtre)</span>
+          </a>
+        </p>
+        {{ end }}
+
+      </div>
+    </div>
+  </div>
+</section>
+{{ end }}

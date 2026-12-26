@@ -18,49 +18,62 @@
          Le numéro est déduit de l'URL plutôt que de .Paginator, qui déclencherait
          une pagination implicite depuis le <head>. */}}
   {{- $titre := cond (eq .Kind "404") "Page introuvable" .Title -}}
+  {{- /* Référencement : `seo_title` (frontmatter) remplace le titre de la page dans
+         l'onglet et les résultats de recherche, sans toucher au <h1>. */ -}}
+  {{- $titre = .Params.seo_title | default $titre -}}
   {{- $numero := "" -}}
+  {{- $url := .Permalink -}}
   {{- /* Les pages de pagination sont le MÊME objet Page rendu à plusieurs URL :
-         .RelPermalink y vaut toujours « /blog/ », il n'y a donc pas moyen de
-         déduire le numéro de l'URL. Seul le pager le connaît. On l'interroge avec
-         exactement le même argument que layouts/_default/list.html, sinon Hugo
-         refuse de construire deux paginations différentes pour la même page.
+         .Permalink y vaut toujours « …/blog/ », il n'y a donc pas moyen de déduire le
+         numéro de l'URL. Seul le pager le connaît. On l'interroge avec exactement le
+         même argument que layouts/_default/list.html, sinon Hugo refuse de construire
+         deux paginations différentes pour la même page.
          ⚠ Si l'argument de .Paginate change dans _default/list.html, il faut le
-         changer ici aussi. Le garde-fou sur la section limite le couplage. */ -}}
+         changer ici aussi. Le garde-fou sur la section limite le couplage.
+         L'URL canonique suit la page de pagination : sans cela, les pages 2 et
+         suivantes se déclaraient copies de la première, et les billets qu'elles
+         listent restaient hors de vue des moteurs. */ -}}
   {{- if and (eq .Kind "section") (eq .Section "blog") -}}
     {{- with .Paginate (where .Data.Pages "Type" "post") -}}
-      {{- if gt .PageNumber 1 }}{{ $numero = printf " — page %d" .PageNumber }}{{ end -}}
+      {{- if gt .PageNumber 1 -}}
+        {{- $numero = printf " — page %d" .PageNumber -}}
+        {{- $url = .URL | absURL -}}
+      {{- end -}}
     {{- end -}}
   {{- end -}}
-  <title>{{ if .IsHome }}{{ site.Title }} — {{ $titre }}{{ else }}{{ $titre }}{{ $numero }} — {{ site.Title }}{{ end }}</title>
+  {{- /* Sur l'accueil, `seo_title` est le titre complet : le suffixe ferait doublon. */ -}}
+  <title>{{ if .IsHome }}{{ $titre }}{{ else }}{{ $titre }}{{ $numero }} — {{ site.Params.seo_suffix }}{{ end }}</title>
 
   {{ "<!-- mobile responsive meta -->" | safeHTML }}
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description"
-    content="{{ with .Params.Description }}{{ . }}{{ else }}{{ with site.Params.description }}{{ . }}{{ end }}{{ end }}">
+  {{- $description := partial "seo/description.html" . }}
+  {{- with $numero }}{{ $description = printf "%s%s" $description . }}{{ end }}
+  <meta name="description" content="{{ $description }}">
   {{ with site.Params.author }}
   <meta name="author" content="{{ . }}">{{ end }}
+  {{- /* `noindex: true` (frontmatter, ou [[cascade]] de hugo.toml) écarte la page des
+         moteurs ET du sitemap (layouts/sitemap.xml). Ses liens restent suivis. */ -}}
+  {{ if or .Params.noindex (eq .Kind "404") }}
+  <meta name="robots" content="noindex, follow">{{ end }}
+
+  {{/* Propriété du site auprès de la Google Search Console, contrôlée sur l'accueil.
+       ⚠ Google la revérifie régulièrement : retirer la balise fait perdre l'accès. */}}
+  {{ if .IsHome }}{{ with site.Params.google_site_verification }}
+  <meta name="google-site-verification" content="{{ . }}">{{ end }}{{ end }}
 
   {{ "<!-- Open Graph / Twitter Card : aperçu lors du partage sur les réseaux sociaux -->" | safeHTML }}
-  {{/* Ces balises n'existaient pas : un lien du site collé sur LinkedIn, X, Bluesky,
-       Slack, WhatsApp ou Mastodon n'affichait qu'une URL nue, sans titre ni image.
-
-       ⚠ `og:image`, `og:url` et `rel="canonical"` doivent être ABSOLUES : les robots
-       des réseaux sociaux ne résolvent pas les chemins relatifs. Or `.Permalink`
-       et `absURL` ne peuvent PAS servir ici : sous `relativeURLs = true`, ils
-       renvoient eux-mêmes du relatif (`.Permalink` → « /blog/x/ », et le
-       post-traitement des href finit en « ../../blog/x/ »). Seule une URL
-       intégrale, avec son schéma, traverse la réécriture intacte — d'où
-       `params.site_url`, qui doit rester identique à `baseURL`.
-       Les liens internes du site, eux, restent relatifs : rien ne change pour eux.
+  {{/* `og:image`, `og:url` et `rel="canonical"` doivent être ABSOLUES : les robots ne
+       résolvent pas les chemins relatifs. `.Permalink` et `absURL` les fournissent à
+       partir de `baseURL` (hugo.toml) ; `relativeURLs = true` ne réécrit que les liens
+       qui commencent par « / », donc pas ceux-ci.
 
        Image : `og_image` du frontmatter, sinon le champ `image` du billet, sinon
        celle du site (params.og_image). Les fichiers de static/images/og/ sont
        recadrés en 1200 × 630, ratio attendu par les grandes cartes. On ne déclare
        pas og:image:width/height : le repli sur `image` peut viser une photo de
        n'importe quel format, et annoncer de fausses dimensions dégrade le rendu. */}}
-  {{- $ogTitle := cond .IsHome (printf "%s — %s" site.Title $titre) $titre -}}
-  {{- $ogDesc := .Params.description | default site.Params.description -}}
-  {{- $ogImage := .Params.og_image | default .Params.image | default site.Params.og_image -}}
+  {{- $ogTitle := cond .IsHome (printf "%s — %s" site.Title .Title) $titre -}}
+  {{- $ogImage := .Params.og_image | default .Params.image | default site.Params.og_image | absURL -}}
   {{/* L'alternative ne suit que l'image qu'elle décrit : celle de la page si elle
        est déclarée, celle du site si c'est l'image du site qui est servie. Sur un
        billet qui n'a qu'un champ `image` (une photo quelconque), on n'émet RIEN :
@@ -71,35 +84,37 @@
   {{- else if and (not .Params.og_image) (not .Params.image) -}}
     {{- $ogImageAlt = site.Params.og_image_alt -}}
   {{- end -}}
-  {{- $ogArticle := in (slice "post" "event" "actualites") .Type -}}
-  {{- $siteURL := strings.TrimSuffix "/" site.Params.site_url -}}
-  {{- $ogURL := printf "%s%s" $siteURL .RelPermalink -}}
-  {{- with $ogImage }}{{ $ogImage = printf "%s/%s" $siteURL (strings.TrimPrefix "/" .) }}{{ end -}}
+  {{- $ogArticle := and .IsPage (in (slice "post" "event" "actualites") .Type) -}}
   <meta property="og:site_name" content="{{ site.Title }}">
   <meta property="og:locale" content="fr_FR">
   <meta property="og:type" content="{{ cond $ogArticle "article" "website" }}">
   <meta property="og:title" content="{{ $ogTitle }}">
-  <meta property="og:description" content="{{ $ogDesc }}">
-  <meta property="og:url" content="{{ $ogURL }}">
-  {{ with $ogImage }}
-  <meta property="og:image" content="{{ . }}">
+  <meta property="og:description" content="{{ $description }}">
+  <meta property="og:url" content="{{ $url }}">
+  <meta property="og:image" content="{{ $ogImage }}">
   {{/* Restitué par les lecteurs d'écran des clients sociaux, qui n'ont pas accès
        à l'attribut alt de la page (équivalent du RGAA 1.1 hors du site). */}}
   {{ with $ogImageAlt }}<meta property="og:image:alt" content="{{ . }}">{{ end }}
-  {{ end }}
-  {{ if and $ogArticle (not .Date.IsZero) }}
+  {{/* Billets seulement : la `date` d'une actualité est celle de l'événement, parfois
+       future, et non celle de sa publication. */}}
+  {{ if and .IsPage (eq .Type "post") (not .Date.IsZero) }}
   <meta property="article:published_time" content="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">
   {{ end }}
   {{ with .Params.author_name }}
   <meta property="article:author" content="{{ . }}">{{ end }}
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="{{ $ogTitle }}">
-  <meta name="twitter:description" content="{{ $ogDesc }}">
-  {{ with $ogImage }}
-  <meta name="twitter:image" content="{{ . }}">{{ end }}
+  <meta name="twitter:description" content="{{ $description }}">
+  <meta name="twitter:image" content="{{ $ogImage }}">
 
+  {{ if ne .Kind "404" }}
   {{ "<!-- URL canonique : le site est atteignable sous plusieurs préfixes -->" | safeHTML }}
-  <link rel="canonical" href="{{ $ogURL }}">
+  <link rel="canonical" href="{{ $url }}">
+  {{ partial "seo/jsonld.html" (dict "page" . "url" $url "description" $description "image" $ogImage) }}
+  {{ end }}
+  {{ with site.Home.OutputFormats.Get "RSS" }}
+  <link rel="alternate" type="application/rss+xml" title="{{ site.Title }} : billets et actualités" href="{{ .RelPermalink }}">
+  {{ end }}
 
   <!-- theme meta -->
   <meta name="theme-name" content="educenter-hugo" />
@@ -114,15 +129,16 @@
 
   {{ "<!-- plugins -->" | safeHTML }}
   {{ range site.Params.plugins.css }}
-  <link rel="stylesheet" href="{{ .link | absURL }}">
+  <link rel="stylesheet" href="{{ .link | relURL }}">
   {{ end }}
 
   {{ "<!-- Main Stylesheet -->" | safeHTML }}
   {{ $styles := resources.Get "scss/main.scss" | toCSS | fingerprint "sha512" }}
-  <link rel="stylesheet" href="{{ $styles.Permalink }}" integrity="{{ $styles.Data.Integrity }}" media="screen">
+  <link rel="stylesheet" href="{{ $styles.RelPermalink }}" integrity="{{ $styles.Data.Integrity }}" media="screen">
 
   {{ "<!--Favicon-->" | safeHTML }}
-  <link rel="shortcut icon" href="{{ `images/favicon.png` | absURL }}" type="image/x-icon">
-  <link rel="icon" href="{{ `images/favicon.png` | absURL }}" type="image/x-icon">
+  {{/* Icône officielle de chartes.psl.eu (67 × 67). Google l'affiche à côté des résultats
+       et exige un carré d'au moins 48 px. */}}
+  <link rel="icon" href="{{ `images/favicon.png` | relURL }}" type="image/png" sizes="67x67">
 
 </head>

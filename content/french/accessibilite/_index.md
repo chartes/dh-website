@@ -13,7 +13,7 @@ participation et la citoyenneté des personnes handicapées.
 
 Cette déclaration d’accessibilité s’applique au site
 **Digital humanities @ Chartes — master Humanités numériques**
-(`https://chartes.github.io/dh-website/`).
+(`https://hn.chartes.psl.eu/`).
 
 ## État de conformité
 
@@ -120,7 +120,7 @@ audit afin de mesurer les contrastes réels, fonds composites compris.
 - [Entreprises et partenaires](/entreprises/)
 - [Candidature](/candidature/)
 - [Alternance et stage](/alternance/)
-- [Contact](/contact/)
+- Contact (page supprimée depuis la vérification)
 - [Plan du site](/plan-du-site/)
 - [Accessibilité](/accessibilite/) — la présente page
 - La page d’erreur 404

@@ -2,7 +2,7 @@
 title: "Katarzyna Kapitan"
 idhal: ""
 website: "https://www.chartes.psl.eu/annuaire/katarzyna-anna-kapitan"
-image: "images/team-pic/katarzyna-kapitan.png"
+image: "images/team-pic/katarzyna-kapitan.jpg"
 course: "Chaire de professeur junior en analyse computationnelle des cultures écrites"
 category: "Enseignants-chercheurs"
 master_teacher: true
