@@ -1,5 +1,7 @@
 ---
 title: "SPHINX. Sciences du patrimoine : héritage, innovation, enjeux (P7)"
+slug: "sphinx"
+aliases: ["/projets/sphinx.-sciences-du-patrimoine-héritage-innovation-enjeux-p7/"]
 type: "projects"
 draft: false
 image: "images/projects/sphinx.jpg"

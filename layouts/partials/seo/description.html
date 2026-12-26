@@ -1,0 +1,44 @@
+{{- /* Meta description d'une page (chaîne de texte brut, 160 caractères au plus).
+      Avant ce partial, 75 pages sur 118 partageaient la description générique du site :
+      les moteurs n'avaient rien pour les distinguer.
+
+      Ordre de priorité :
+      1. `seo_description` du frontmatter : jamais affichée sur la page. À préférer quand
+         `description`, elle, s'affiche dans la bannière (partials/page-header.html) ;
+      2. `description` du frontmatter ;
+      3. un texte composé à partir des champs déjà saisis, selon le type de page ;
+      4. la description du site (params.description de hugo.toml).
+      Contexte : la page. */ -}}
+{{- $p := .Params -}}
+{{- $texte := .Plain | htmlUnescape | strings.TrimSpace -}}
+{{- $d := $p.seo_description | default $p.description -}}
+{{- if not $d -}}
+  {{- if eq .Type "teacher" -}}
+    {{- $d = $texte -}}
+    {{- if not $d -}}
+      {{- $d = .Title -}}
+      {{- with $p.course }}{{ $d = printf "%s, %s" $d . }}{{ end -}}
+      {{- $d = printf "%s. Équipe du master Humanités numériques de l'École nationale des chartes - PSL." $d -}}
+    {{- end -}}
+  {{- else if and .IsPage (eq .Type "actualites") -}}
+    {{- $d = printf "%s, %s" ($p.category | default "Actualité") (.Date | time.Format ":date_long") -}}
+    {{- with $p.lieu }}{{ $d = printf "%s, %s" $d . }}{{ end -}}
+    {{- $d = printf "%s. %s" $d ($p.card_summary | default $texte) -}}
+  {{- else if and .IsPage (eq .Type "projects") -}}
+    {{- $porteurs := slice -}}
+    {{- with $p.porteur }}{{ if reflect.IsSlice . }}{{ $porteurs = . }}{{ else }}{{ $porteurs = slice . }}{{ end }}{{ end -}}
+    {{- $d = $texte -}}
+    {{- if not $d -}}
+      {{- $d = printf "Projet de recherche %s" .Title -}}
+      {{- with $porteurs }}{{ $d = printf "%s, porté par %s" $d (delimit . ", " " et ") }}{{ end -}}
+      {{- with $p.funding }}{{ $d = printf "%s (financement %s)" $d . }}{{ end -}}
+      {{- $d = printf "%s. École nationale des chartes - PSL." $d -}}
+    {{- end -}}
+  {{- else if eq .Kind "term" -}}
+    {{- $d = printf "Projets de recherche sur le thème « %s », École nationale des chartes - PSL." .Title -}}
+  {{- else if eq .Kind "404" -}}
+    {{- $d = "La page demandée n'existe pas ou a été déplacée." -}}
+  {{- end -}}
+{{- end -}}
+{{- $d = $d | default site.Params.description -}}
+{{- return ($d | markdownify | plainify | htmlUnescape | replaceRE `\s+` " " | strings.TrimSpace | strings.Truncate 160 "…" | string | htmlUnescape) -}}

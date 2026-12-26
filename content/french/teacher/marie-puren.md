@@ -3,7 +3,7 @@ title: "Marie Puren"
 idhal: "marie-puren"
 scholar_id: "PTy_b5AAAAAJ"
 website: "https://mpuren.github.io/"
-image: "images/team-pic/marie-puren.png"
+image: "images/team-pic/marie-puren.jpg"
 course: "Enseignante-chercheuse en histoire et humanités numériques (EPITA)"
 category: "Enseignants-chercheurs"
 master_teacher: true

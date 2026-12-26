@@ -7,7 +7,7 @@
 
         <!-- logo + adresse -->
         <div class="col-lg-5 col-sm-12 mb-5 mb-lg-0">
-          <a class="logo-footer" href="{{ site.BaseURL | relLangURL }}" aria-label="{{ site.Title }} — retour à l’accueil">
+          <a class="logo-footer" href="{{ "" | relLangURL }}" aria-label="{{ site.Title }} — retour à l’accueil">
             {{ partial "image.html" (dict "Src" site.Params.logo "Alt" "" "Class" "img-fluid mb-4") }}
           </a>
           <p class="text-white">
@@ -121,12 +121,12 @@
 
 {{ "<!-- JS Plugins -->" | safeHTML }}
 {{ range site.Params.plugins.js}}
-<script src="{{ .link | absURL }}"></script>
+<script src="{{ .link | relURL }}"></script>
 {{ end }}
 
 {{ "<!-- Main Script -->" | safeHTML }}
 {{ $script := resources.Get "js/script.js" | minify}}
-<script src="{{ $script.Permalink }}"></script>
+<script src="{{ $script.RelPermalink }}"></script>
 
 {{ with site.Params.google_analitycs_id}}
 <script>

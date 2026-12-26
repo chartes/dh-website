@@ -32,7 +32,7 @@ Le master «&nbsp;Humanités numériques&nbsp;» de l’École nationale des cha
 
 - **Dates :** du lundi 11 au vendredi 15 janvier 2027
 - **Lieu :** École nationale des chartes - PSL, 65 rue de Richelieu, Paris&nbsp;2<sup>e</sup>
-- **Organisation :** <a href="/equipe/chahan-vidal-gorène/" class="person-name-link">Chahan Vidal-Gorène</a>, responsable du master «&nbsp;Humanités numériques&nbsp;»
+- **Organisation :** <a href="/equipe/chahan-vidal-gorene/" class="person-name-link">Chahan Vidal-Gorène</a>, responsable du master «&nbsp;Humanités numériques&nbsp;»
 
 ### Méthode
 

@@ -1,5 +1,7 @@
 ---
 title: "Jean Barré"
+slug: "jean-barre"
+aliases: ["/equipe/jean-barré/"]
 idhal: "jean-barre"
 scholar_id: "towpTGYAAAAJ"
 website: "https://jeanbarre.eu/"

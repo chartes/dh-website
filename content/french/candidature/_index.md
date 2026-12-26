@@ -1,6 +1,9 @@
 ---
 title: "Candidature"
 draft: false
+# Page incomplète (« À compléter ») : hors des moteurs et du sitemap en attendant.
+# Retirer cette ligne une fois le calendrier et les pièces du dossier renseignés.
+noindex: true
 bg_image: "images/backgrounds/page-title.jpg"
 description: "Modalités de candidature au Master Humanités numériques de l'École nationale des chartes – PSL."
 ---

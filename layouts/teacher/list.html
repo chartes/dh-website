@@ -10,7 +10,7 @@
     <ul class="row list-unstyled mb-0">
       {{ range $teachers }}
       <li class="col-lg-2 col-md-3 col-sm-4 col-6 mb-4">
-        <a href="{{ .Permalink }}" class="person-card person-card--link">
+        <a href="{{ .RelPermalink }}" class="person-card person-card--link">
           <div class="person-card__photo">
             {{ if .Params.image }}
             {{/* RGAA 1.2 : le nom est déjà donné en texte dans la carte, la photo est décorative. */}}

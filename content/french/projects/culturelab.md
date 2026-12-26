@@ -1,5 +1,7 @@
 ---
 title: "CultureLab (Grand Programme PSL)"
+slug: "culturelab"
+aliases: ["/projets/culturelab-grand-programme-psl/"]
 type: "projects"
 draft: false
 image: "images/projects/culturelab.png"

@@ -23,11 +23,11 @@
         href="{{ `author/` | relLangURL }}{{ . | urlize }}">{{ . | title }}</a></li>
       {{ end }}
     </ul>
-      <h2 class="h4 card-title"><a href="{{ .Permalink }}">{{ .Title }}</a></h2>
+      <h2 class="h4 card-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
     {{/* RGAA 8.2 / 8.9 / 9.4 — cf. commentaire de _default/list.html : on ne garde du
          résumé que son contenu en ligne, pour ne pas imbriquer un <blockquote> dans un <p>
          et ne pas détourner <blockquote> en outil de mise en forme. */}}
     <p class="card-text">{{ .Summary | truncate 100 | replaceRE `</?(?:p|blockquote)(?:\s[^>]*)?>` "" | strings.TrimSpace | safeHTML }}</p>
-    <a href="{{ .Permalink }}" class="btn btn-primary btn-sm">{{ i18n "read_more" }}</a>
+    <a href="{{ .RelPermalink }}" class="btn btn-primary btn-sm">{{ i18n "read_more" }}</a>
   </div>
 </article>

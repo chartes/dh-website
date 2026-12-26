@@ -17,6 +17,10 @@ jobs:
         uses: actions/checkout@v4
         with:
           submodules: recursive
+          # Historique complet : `enableGitInfo` y lit la date de dernière
+          # modification de chaque page (sitemap). Avec le clone superficiel par
+          # défaut, toutes les pages porteraient la date du dernier commit.
+          fetch-depth: 0
       - name: Setup Hugo
         uses: peaceiris/actions-hugo@v3
         with:
@@ -30,6 +34,14 @@ jobs:
         run: npm install
       - name: Build
         run: hugo --minify
+      - name: Setup Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.3"
+      # Bloque la mise en ligne si le référencement régresse : sitemap invalide, lien
+      # interne cassé, texte de démonstration, description en double…
+      - name: Check SEO
+        run: ruby test/seo_test.rb
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:

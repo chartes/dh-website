@@ -40,6 +40,7 @@ Commandes courantes :
 npm run dev       # serveur local
 npm run build     # build complet et minifié
 ruby test/scripts_test.rb  # optionnel : vérifie que les données dans data/ sont correctement normalisées 
+hugo --minify && ruby test/seo_test.rb  # vérifie le référencement du site construit
 ```
 
 ## Organisation du dépôt
@@ -54,7 +55,7 @@ ruby test/scripts_test.rb  # optionnel : vérifie que les données dans data/ so
 | `config/_default/` | La configuration organisée par domaine, notamment les langues, les menus et le module Hugo. | Il regroupe les réglages Hugo qui ne concernent pas directement le contenu des pages. |
 | `hugo.toml` | La configuration principale : domaine, permaliens, paramètres, plugins et options de build. | Il définit le comportement général du site et de sa construction. |
 | `scripts/` | Les scripts Ruby de préparation et de mise à jour des données HAL. | Ils automatisent la génération du registre des personnes et des instantanés de publications. |
-| `test/` | Les tests des scripts Ruby. | Ils vérifient que la logique de normalisation, de rôles et de statuts HAL fonctionne correctement. |
+| `test/` | Les tests des scripts Ruby et du référencement. | Ils vérifient la logique de normalisation, de rôles et de statuts HAL, et contrôlent le site construit (sitemap, liens, descriptions). |
 | `.github/workflows/` | Les workflows d'automatisation GitHub Pages et de mise à jour des statuts HAL. | Ils exécutent automatiquement les builds, les tests et les mises à jour planifiées. |
 | `themes/educenter-hugo/` | Le thème Educenter, fourni comme sous-module Git externe. | Il fournit la base graphique et les gabarits génériques du site ; il ne faut pas le modifier directement. |
 | `public/`, `resources/` | Les fichiers générés localement par Hugo. | Ce sont des sorties de build, pas des sources à modifier manuellement. |
@@ -116,8 +117,13 @@ change.
 - Le site est actuellement monolingue français : les contenus sont sous
 	`content/french/` et l'anglais est désactivé.
 
-- `baseURL` et `params.site_url` doivent rester cohérents dans `hugo.toml`. Ils
-	servent notamment aux informations visibles lorsqu'une personne partage l'URL du site sur les réseaux sociaux et à indiquer aux moteurs de recherche l'URL officielle de la page.
+- `config/_default/hugo.toml` est prioritaire sur le `hugo.toml` de la racine : une
+	clé présente dans les deux prend la valeur du premier. `baseURL` ne doit figurer
+	que dans le `hugo.toml` de la racine. Elle sert au sitemap, au flux RSS, aux
+	aperçus sur les réseaux sociaux et à l'URL officielle de chaque page.
+- Dans les gabarits, les liens internes s'écrivent avec `.RelPermalink`, `relURL` ou
+	`relLangURL`. `.Permalink` et `absURL` sont réservés aux URL absolues (sitemap,
+	canonique, réseaux sociaux).
 
 
 - Les paramètres d'accessibilité dans `hugo.toml` doivent rester synchronisés avec
@@ -125,10 +131,30 @@ change.
 - `public/` et `resources/` sont des résultats de build. Pour repartir d'un état
 	propre, supprime-les puis relance Hugo plutôt que de les éditer.
 
+## Référencement
+
+| Besoin | Où |
+| --- | --- |
+| Donner un titre différent dans Google, sans changer la page | `seo_title` dans le frontmatter |
+| Donner une description à Google, sans l'afficher | `seo_description` dans le frontmatter (155 caractères environ) |
+| Retirer une page des moteurs et du sitemap | `noindex: true` dans le frontmatter |
+| Modifier la fin commune des titres | `params.seo_suffix` dans `hugo.toml` |
+| Changer l'adresse d'une page | `slug`, avec l'ancienne adresse dans `aliases` |
+
+Sans `seo_description` ni `description`, un texte est composé à partir des champs déjà
+saisis (`layouts/partials/seo/description.html`). `/candidature/` et `/alternance/`
+sont en `noindex` tant qu'elles contiennent « À compléter ».
+
+Le déploiement lance `test/seo_test.rb` et s'arrête si une règle n'est plus respectée.
+
+Avant d'ajouter une image dans `static/`, la réduire : 800 px de large pour un
+portrait, 1600 px au plus ailleurs, en JPEG pour une photo.
+
 ## Vérification avant une pull request
 
 1. Lancer `npm run build`.
-2. Lancer `ruby test/scripts_test.rb` si les scripts ou les données HAL ont changé.
+2. Lancer `ruby test/scripts_test.rb` si les scripts ou les données HAL ont changé,
+	 et `hugo --minify && ruby test/seo_test.rb` si des pages ou des gabarits ont changé.
 3. Vérifier le rendu avec `npm run dev`, notamment les liens, les dates de contenu,
 	 les images et l'accessibilité.
 4. Vérifier que le sous-module est initialisé et qu'aucune modification locale n'a

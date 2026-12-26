@@ -300,6 +300,6 @@
 </section>
 
 {{ $filterScript := resources.Get "js/publications-filter.js" | minify | fingerprint "sha512" }}
-<script src="{{ $filterScript.Permalink }}" integrity="{{ $filterScript.Data.Integrity }}" defer></script>
+<script src="{{ $filterScript.RelPermalink }}" integrity="{{ $filterScript.Data.Integrity }}" defer></script>
 
 {{ end }}

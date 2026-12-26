@@ -79,7 +79,7 @@
                 {{ if .Params.external_url }}
                 <a href="{{ .Params.external_url }}" target="_blank" rel="noopener">{{ .Title }}<span class="sr-only"> (nouvelle fenêtre)</span></a>
                 {{ else }}
-                <a href="{{ .Permalink }}">{{ .Title }}</a>
+                <a href="{{ .RelPermalink }}">{{ .Title }}</a>
                 {{ end }}
               </h3>
               {{ partial "participation-chips.html" . }}
@@ -110,7 +110,7 @@
                 {{ if .Params.external_url }}
                 <a href="{{ .Params.external_url }}" target="_blank" rel="noopener">{{ .Title }}<span class="sr-only"> (nouvelle fenêtre)</span></a>
                 {{ else }}
-                <a href="{{ .Permalink }}">{{ .Title }}</a>
+                <a href="{{ .RelPermalink }}">{{ .Title }}</a>
                 {{ end }}
               </h3>
               {{ with .Content }}<p class="billet-card__summary">{{ . | plainify | truncate 240 }}</p>{{ end }}

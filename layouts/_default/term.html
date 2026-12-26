@@ -1,0 +1,18 @@
+{{/* Page d'une étiquette (/tags/…/). Le repli _default/list.html ne listait que les
+     billets, alors que seuls les projets portent des étiquettes : ces pages étaient vides.
+     Hors index des moteurs ([[cascade]] de hugo.toml) : simple aide à la navigation. */}}
+{{ define "main" }}
+<section class="section">
+  <div class="container">
+    {{/* RGAA 9.1 : évite le saut du <h1> de la bannière aux <h3> des tuiles. */}}
+    <h2 class="sr-only">Projets associés</h2>
+    <div class="row">
+      {{ range .Pages.ByTitle }}
+      <div class="col-lg-4 col-md-6 mb-4">
+        {{ partial "project-card.html" . }}
+      </div>
+      {{ end }}
+    </div>
+  </div>
+</section>
+{{ end }}

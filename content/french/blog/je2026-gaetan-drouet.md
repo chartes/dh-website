@@ -67,7 +67,7 @@ Ceci fait, il a pu créer diverses cartes en faisant varier ses catégories d'an
 
 Enfin, il a pu discuter succinctement certaines visualisations qui mettent en évidence deux corrélations.
 
-![Cartes de distribution — première visualisation](/images/blog/je2026/gaetan-drouet/image2_GD.png)
+![Cartes de distribution — première visualisation](/images/blog/je2026/gaetan-drouet/image2_GD.jpg)
 
 <details class="figure-desc">
 <summary>Description de la figure</summary>
@@ -88,7 +88,7 @@ précis de chaque secteur ne sont pas lisibles à la résolution de l’image.
 
 </details>
 
-![Cartes de distribution — seconde visualisation](/images/blog/je2026/gaetan-drouet/image3_GD.png)
+![Cartes de distribution — seconde visualisation](/images/blog/je2026/gaetan-drouet/image3_GD.jpg)
 
 <details class="figure-desc">
 <summary>Description de la figure</summary>

@@ -1,5 +1,7 @@
 ---
 title: "Théo Moins"
+slug: "theo-moins"
+aliases: ["/equipe/théo-moins/"]
 idhal: ""
 image: "images/team-pic/theo-moins.png"
 course: "Ingénieur (ERC LostMa)"

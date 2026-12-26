@@ -1,6 +1,9 @@
 ---
 url: "/master/"
 title: "Master Humanités numériques"
+# Titre et description pour les moteurs de recherche ; non affichés sur la page.
+seo_title: "Programme du master Humanités numériques"
+seo_description: "Programme du master Humanités numériques en deux ans (M1 et M2) : cours, semestres, équipe et débouchés. Diplôme délivré par l'ENC, l'ENS, l'EPHE et l'EHESS."
 subtitle: "Sciences de la donnée pour les humanités"
 hero_image: "images/banniere.jpg"
 hero_intro: "Un master Recherche PSL à la croisée des sciences humaines, de l'informatique, de l'intelligence artificielle et des sciences des données. Délivré par l'ENC, l'ENS, l'EPHE et l'EHESS."

@@ -58,7 +58,7 @@
   <img
     {{ with .Loading }}loading="{{ . }}"{{ end }}
     decoding="async"
-    src="{{ $imagePath | absURL }}"
+    src="{{ $imagePath | relURL }}"
     alt="{{ $alt }}"
     class="{{ $class }} img"
     {{ with $height }}height="{{ . }}"{{ end }}

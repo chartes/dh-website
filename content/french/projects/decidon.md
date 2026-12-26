@@ -8,6 +8,6 @@ date_end: 2030
 funding: "ANR"
 status: "en-cours"
 porteur: "Marie Puren"
-tags: ["Débats parlemenaitres", "TAL", "RAG"]
+tags: ["Débats parlementaires", "TAL", "RAG"]
 external_url: "https://anr.fr/Projet-ANR-25-CE38-4063"
 ---

@@ -2,7 +2,7 @@
 title: "Daniel Stockholm"
 idhal: "daniel-stockholm"
 website: "https://www.ephe.psl.eu/daniel-stockholm"
-image: "images/team-pic/daniel-stockholm.png"
+image: "images/team-pic/daniel-stockholm.jpg"
 course: "Maître de conférences (EPHE – PSL)"
 category: "Enseignants-chercheurs"
 master_teacher: true

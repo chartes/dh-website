@@ -1,8 +1,8 @@
 ---
 title: "Chahan Vidal-Gorène"
-# L'URL publiée porte l'accent (/equipe/chahan-vidal-gorène/) ; plusieurs billets
-# pointent vers la forme sans accent : redirection pour ne pas les casser.
-aliases: ["/equipe/chahan-vidal-gorene/"]
+# Adresse sans accent (plus sûre à partager et à citer) ; redirection depuis l'ancienne.
+slug: "chahan-vidal-gorene"
+aliases: ["/equipe/chahan-vidal-gorène/"]
 idhal: "chahan-vidal-gorene"
 scholar_id: "Ko0Fj6MAAAAJ"
 website: "https://www.chartes.psl.eu/annuaire/chahan-vidal-gorene"
