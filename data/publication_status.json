@@ -17282,6 +17282,1903 @@
 
     ]
   },
+  "hal-03700869": {
+    "authors": [
+      {
+        "name": "Leslie Grasset",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Cécile Proust-Lima",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Jean-François Mangin",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Marie-Odile Habert",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Bruno Dubois",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Claire Paquet",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Olivier Hanon",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Audrey Gabelle",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Mathieu Ceccaldi",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Cédric Annweiler",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Renaud David",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Thérèse Jonveaux",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Catherine Belin",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Adrien Julian",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Isabelle Rouch-Leroyer",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Jérémie Pariente",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Maxime Locatelli",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Marie Chupin",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Geneviève Chêne",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Carole Dufouil",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Michèle Allard",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Sandrine Andrieu",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Pierre Anthony",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Christine Astier",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Alexandre Augier",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Nicolas Auguste",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Sophie Auriacombe",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "John Avet",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Olivier Bailon",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Fabrice-Guy Barral",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Jean Barré",
+        "person": "jean-barre",
+        "status": [
+          "student"
+        ]
+      },
+      {
+        "name": "Annick Barthelaix",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Catherine Bayle",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Olivier Beauchet",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Samia Belkacem",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Douraied Ben Salem",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Karim Bennys",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Géraldine Bera",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Eric Berger",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Marc Berger",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Emilie Bergouin",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "François Bertin-Hugault",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Guillaume Bertrand",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "François-Xavier Bertrand",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Catherine Beze",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Valérie Boilet",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Stéphanie Bombois",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Alain Bonafé",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Yasmina Boudali",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Hatem Bouhladour",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Clémence Boully",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Isabelle Bourdel-Marchasson",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Vincent Bouteloup",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Claire Boutet",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Serge Bracard",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Antoine Brangier",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Pierre-Yves Brillet",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Laure Caillard",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Fabienne Calvas",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Agnès Camus",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Vincent Camus",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Sandrine Canaple",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Antoine Carpentier",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Pascaline Cassagnaud",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Françoise Cattin",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Ludivine Chamard",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Stéphane Chanalet",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Mathieu Chastan",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Sophie Chauvelier",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Valérie Chauvire",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Samia Cheriet",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Anthony Clotagatide",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Emmanuel Cognat",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Lora Cohen",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Jean-Marc Constans",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Marie-Hélène Coste",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Jean-Philippe Cottier",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "François Cotton",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Isabelle Couret",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Olivier-François Couturier",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Pascale Cowppli-Bony",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Véronique Cressot",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Benjamin Crétin",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Keren Danaila",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Jacques Darcourt",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Jean-François Dartigues",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Ana-Maria Dascalita",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Xavier de Petigny",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Delphine de Verbizier-Lonjon",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Marielle Decousus",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Isabelle Defouilloy",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Christine Delmaire",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Julien Delrieu",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Catherine Demuyinck",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Vincent Deramecourt",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Hervé Deramond",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Thomas Desmidt",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Marie-Dominique Desruet",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Julien Detour",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Agnès Devendeville",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Mira Didic",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Maritchu Doireau",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Antonio dos Santos",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Patrice Douillet",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Foucaud Du Boisgueheneuc",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Delphine Dubail",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Laure Ducroq-Ducastaing",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Julien Dumurgier",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Diane Dupuy",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Emmanuelle Duron",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Inna Dygai-Cochet",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Véronique Eder",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Stéphane Epelbaum",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Frédérique Etcharry-Bouyx",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Daniel Fagret",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Catherine Faisant",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Karim Farid",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Denis Fédérico",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Olivier Felician",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Philippe Fernandez",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Pacôme Fosse",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Alexandra Foubert-Samier",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Isabelle Franck",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Monique Galitzky",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Céline Gallazzini-Crepin",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Radka Gantchev",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Laurence Garbarg-Chenon",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Guillaume Gautier",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Emmanuel Gerardin",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Claire Gervais",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Jean-Claude Getenet",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Nadine Girard",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Fabienne Giraud",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Chantal Girtanner",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Valérie Gissot",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Caroline Grangeon",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Daniel Grucker",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Eric Guedj",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Claude Gueriot",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Yves Guilhermet",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Rémy Guillevin",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Sophie Haffen",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Didier Hannequin",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Sandrine Harston",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Anne Hitzel",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Caroline Hommet",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Claude Hossein-Foucher",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Fabrice Hubele",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Agnès Jacquin-Piques",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Betty Jean",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Joanne Jenn",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Laure Joly",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Aurélie Kas",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Anna Kearney-Schwartz",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Alice Keles",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Antony Kelly",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Nathalie Keromnes",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Lejla Koric",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Alexandre Krainik",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Stéphane Kremer",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Florian Labourée",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Franck Lacoeuille",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Francoise Lala",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Chantal Lamy",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Jean-Louis Laplanche",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Cyrille Launay",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Stéphane Lehericy",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Sylvain Lehmann",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Hermine Lenoir",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Marcel Levy",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Stéphanie Libercier",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Marie-Anne Mackowiak-Cordoliani",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Eloi Magnin",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Zaza Makaroff",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Athina Marantidou",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Isabelle Marcet",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Cécilia Marelli",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Sophie Marilier",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Idalie Martin",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Olivier Martinaud",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Catherine Martin-Hunyadi",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Aïcha Medjoul",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Isabelle Merlet",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Danielle Mestas",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Marc-Etienne Meyer",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Jean-Marc Michel",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Agnès Michon",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Isabelle Migeon-Duballet",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Karl Mondon",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Clément Morgat",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Véronique Moullart",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Christian Moussard",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Aurélie Mouton",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Izzie Jacques Namer",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Georges Niewiadomski",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Guillaume Nivaggioni",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Marie Noblet",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Michel Nonent",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Fati Nourhashemi",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Hélène Oesterle",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Galdric Orvoen",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Pierre Jean Ousset",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Amandine Pallardy",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Pierre-Yves Pare",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Anne Pasco",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Pierre Payoux",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Cécile Pays",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Isabelle Pellegrin",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Rémy Perdrisot",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Bertille Perin",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Christine Perret-Guillaume",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Grégory Petyt",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Nathalie Philippi",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Geneviève Pinganaud",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Matthieu Plichart",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Gabriel Pop",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Michèle Puel",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Mathieu Queneau",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Solène Querellou",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Muriel Quillard-Muraine",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Valérie Quipourt",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Chloé Rachez",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Micheline Razzouk-Cadet",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Anne-Sophie Rigaud",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Hélène Robin-Ismer",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Mathieu Rodallec",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Yves Rolland",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Adeline Rollin-Sillaire",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Olivier Rouaud",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Caroline Roubaud",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Isabelle Rouch",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Julie Roux",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Guillaume Sacco",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Pierre-Yves Salaun",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "François Salmon",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Alicia Sanchez",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Maria-Joao Santiago-Ribeiro",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Alain Sarciron",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Nathalie Sastre-Hengan",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Mathilde Sauvée",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Christian Scheiber",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Anne-Marie Schneider",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Franck Semah",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Amélie Serra",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Marie-Laure Seux",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Hélène Sordet-Guépet",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Maria Eugenia Soto",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Mathieu Tafani",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Jean-Yves Tanguy",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Michael Taroux",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Marc Teichmann",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Catherine Terrat",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Jamila Thabet",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Claire Thalamas",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Catherine Thomas-Anterion",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Anne-Cécile Troussière",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Renata Ursu",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Pierre Vera",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Martine Vercelletto",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Olivier Vercruysse",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Antoine Verger",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Philippe Viau",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Marie-Neige Videau",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Thierry Voisin",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Nathalie Wagemann",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Aziza Waissi-Sediq",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Jing Xie",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Nathanaëlle Yeni",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Michel Zanca",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Jean Zinszner",
+        "person": null,
+        "status": [
+
+        ]
+      }
+    ],
+    "statuses": [
+      "student"
+    ]
+  },
   "hal-03701473": {
     "authors": [
       {
@@ -23701,6 +25598,48 @@
 
     ]
   },
+  "hal-04665456": {
+    "authors": [
+      {
+        "name": "Francis Kulumba",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Wissam Antoun",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Guillaume Vimont",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Laurent Romary",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Florian Cafiero",
+        "person": "florian-cafiero",
+        "status": [
+          "professor"
+        ]
+      }
+    ],
+    "statuses": [
+      "professor"
+    ]
+  },
   "hal-04672675": {
     "authors": [
       {
@@ -27087,6 +29026,34 @@
     ],
     "statuses": [
 
+    ]
+  },
+  "hal-05282936": {
+    "authors": [
+      {
+        "name": "Joël Féral",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Joseph Chazalon",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Marie Puren",
+        "person": "marie-puren",
+        "status": [
+          "professor"
+        ]
+      }
+    ],
+    "statuses": [
+      "professor"
     ]
   },
   "hal-05283826": {
@@ -34060,6 +36027,488 @@
       "alumni"
     ]
   },
+  "hal-05880095": {
+    "authors": [
+      {
+        "name": "Vincent Sarbach-Pulicani",
+        "person": "vincent-sarbach-pulicani",
+        "status": [
+          "alumni"
+        ]
+      }
+    ],
+    "statuses": [
+      "alumni"
+    ]
+  },
+  "hal-05880097": {
+    "authors": [
+      {
+        "name": "Vincent Sarbach-Pulicani",
+        "person": "vincent-sarbach-pulicani",
+        "status": [
+          "alumni"
+        ]
+      }
+    ],
+    "statuses": [
+      "alumni"
+    ]
+  },
+  "hal-05880103": {
+    "authors": [
+      {
+        "name": "Vincent Sarbach-Pulicani",
+        "person": "vincent-sarbach-pulicani",
+        "status": [
+          "alumni"
+        ]
+      }
+    ],
+    "statuses": [
+      "alumni"
+    ]
+  },
+  "hal-05880278": {
+    "authors": [
+      {
+        "name": "Margaux Faure",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Lisa Lafontaine",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Vincent Sarbach-Pulicani",
+        "person": "vincent-sarbach-pulicani",
+        "status": [
+          "alumni"
+        ]
+      }
+    ],
+    "statuses": [
+      "alumni"
+    ]
+  },
+  "hal-05882925": {
+    "authors": [
+      {
+        "name": "Anthony Brureau",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Carinne Roudaut",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Laurence Suel",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Marine Faivre",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Ai Vu Hong",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Ariane Biquand",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Djunda Ratenan-Peltier",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Matteo Marcello",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Michael Blatzer",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Axel Fressancourt",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Ahmed Abdlerahman",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "William Lostal",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Simone Spinozzi",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Michaël Hocquemiller",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Coralie Maizeray",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Adeline Guais-Verne",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Daniel Stockholm",
+        "person": "daniel-stockholm",
+        "status": [
+          "professor"
+        ]
+      },
+      {
+        "name": "Nathalie Danièle",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Marco Caremani",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Marco Linari",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Edoardo Malfatti",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Isabelle Richard",
+        "person": null,
+        "status": [
+
+        ]
+      }
+    ],
+    "statuses": [
+      "professor"
+    ]
+  },
+  "hal-05886075": {
+    "authors": [
+      {
+        "name": "Alexandre Wauthier",
+        "person": "alexandre-wauthier",
+        "status": [
+          "alumni"
+        ]
+      },
+      {
+        "name": "Daphné Mathelier",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Matthias Gille Levenson",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Marie Flesch",
+        "person": null,
+        "status": [
+
+        ]
+      }
+    ],
+    "statuses": [
+      "alumni"
+    ]
+  },
+  "hal-05886972": {
+    "authors": [
+      {
+        "name": "Marie Puren",
+        "person": "marie-puren",
+        "status": [
+          "professor"
+        ]
+      },
+      {
+        "name": "Donghan Bian",
+        "person": "donghan-bian",
+        "status": [
+          "alumni"
+        ]
+      },
+      {
+        "name": "Aurélien Pellet",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Julien Perez",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Florian Cafiero",
+        "person": "florian-cafiero",
+        "status": [
+          "professor"
+        ]
+      }
+    ],
+    "statuses": [
+      "alumni",
+      "professor"
+    ]
+  },
+  "hal-05888275": {
+    "authors": [
+      {
+        "name": "Carmen Brando",
+        "person": "carmen-brando",
+        "status": [
+          "professor"
+        ]
+      },
+      {
+        "name": "Joseph Chazalon",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Bertrand Duménieu",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Marie Puren",
+        "person": "marie-puren",
+        "status": [
+          "professor"
+        ]
+      },
+      {
+        "name": "Mathieu Rivière",
+        "person": "mathieu-riviere",
+        "status": [
+          "student"
+        ]
+      }
+    ],
+    "statuses": [
+      "professor",
+      "student"
+    ]
+  },
+  "hal-05888307": {
+    "authors": [
+      {
+        "name": "Bertrand Duménieu",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Carmen Brando",
+        "person": "carmen-brando",
+        "status": [
+          "professor"
+        ]
+      },
+      {
+        "name": "Mathieu Rivière",
+        "person": "mathieu-riviere",
+        "status": [
+          "student"
+        ]
+      }
+    ],
+    "statuses": [
+      "professor",
+      "student"
+    ]
+  },
+  "hal-05897415": {
+    "authors": [
+      {
+        "name": "Jean-Baptiste Camps",
+        "person": "jean-baptiste-camps",
+        "status": [
+          "professor"
+        ]
+      },
+      {
+        "name": "Ulysse Godreau",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Benedetta Salvati",
+        "person": null,
+        "status": [
+
+        ]
+      }
+    ],
+    "statuses": [
+      "professor"
+    ]
+  },
+  "hal-05897421": {
+    "authors": [
+      {
+        "name": "Théo Moins",
+        "person": "theo-moins",
+        "status": [
+          "professor"
+        ]
+      },
+      {
+        "name": "Damien Conceicao",
+        "person": "damien-conceicao",
+        "status": [
+          "alumni"
+        ]
+      },
+      {
+        "name": "Mathias Garnier",
+        "person": "mathias-garnier",
+        "status": [
+          "student"
+        ]
+      },
+      {
+        "name": "Cecile Vermaas",
+        "person": null,
+        "status": [
+
+        ]
+      },
+      {
+        "name": "Jean-Baptiste Camps",
+        "person": "jean-baptiste-camps",
+        "status": [
+          "professor"
+        ]
+      }
+    ],
+    "statuses": [
+      "alumni",
+      "professor",
+      "student"
+    ]
+  },
+  "hal-05897444": {
+    "authors": [
+      {
+        "name": "Émilie Guidi",
+        "person": "emilie-guidi",
+        "status": [
+          "alumni"
+        ]
+      },
+      {
+        "name": "Théo Moins",
+        "person": "theo-moins",
+        "status": [
+          "professor"
+        ]
+      },
+      {
+        "name": "Jean-Baptiste Camps",
+        "person": "jean-baptiste-camps",
+        "status": [
+          "professor"
+        ]
+      }
+    ],
+    "statuses": [
+      "alumni",
+      "professor"
+    ]
+  },
   "halshs-00078451": {
     "authors": [
       {
@@ -36420,6 +38869,34 @@
     ]
   },
   "halshs-05409426": {
+    "authors": [
+      {
+        "name": "Marie Bizais-Lillig",
+        "person": "marie-bizais-lillig",
+        "status": [
+          "student"
+        ]
+      }
+    ],
+    "statuses": [
+      "student"
+    ]
+  },
+  "halshs-05882366": {
+    "authors": [
+      {
+        "name": "Marie Bizais-Lillig",
+        "person": "marie-bizais-lillig",
+        "status": [
+          "student"
+        ]
+      }
+    ],
+    "statuses": [
+      "student"
+    ]
+  },
+  "halshs-05882370": {
     "authors": [
       {
         "name": "Marie Bizais-Lillig",
