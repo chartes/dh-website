@@ -836,8 +836,7 @@
           <div class="participation-card__header">
             <span class="participation-card__type">{{ $category }}</span>
             <span class="participation-card__date-lieu">
-              {{ .Date.Format "2 January 2006" }}
-              {{ with .Params.date_end }} – {{ (time .).Format "2 January 2006" }}{{ end }}
+              {{ partial "participation-date.html" . }}
               {{ with .Params.lieu }}<span class="participation-card__sep">·</span> {{ . }}{{ end }}
             </span>
           </div>

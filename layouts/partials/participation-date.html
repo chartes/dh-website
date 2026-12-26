@@ -1,0 +1,8 @@
+{{- /* Libellé de date court facultatif pour les encadrés d'actualité.
+      Le corps de l'actualité conserve les dates complètes. */ -}}
+{{- with .Params.card_date_label -}}
+  {{- . -}}
+{{- else -}}
+  {{- .Date.Format "2 January 2006" -}}
+  {{ with .Params.date_end }} – {{ (time .).Format "2 January 2006" }}{{ end -}}
+{{- end -}}
