@@ -62,7 +62,33 @@ class PublicationStatusTest < Minitest::Test
     assert_equal first, second
     assert_equal 1, first_metrics["processed"]
     assert_equal 0, second_metrics["processed"]
-    assert_equal 1, first_metrics["unknown_authors"].length
+  end
+
+  def test_keeps_only_registry_members_and_skips_publications_without_any
+    registry = PublicationStatus::Registry.new(
+      "noemie-lucas" => {
+        "id" => "noemie-lucas",
+        "name" => "Noëmie Lucas",
+        "roles" => [{ "status" => "student", "from" => "2024-09-01" }]
+      }
+    )
+    documents = [
+      { "halId_s" => "hal-1", "authFullName_s" => ["Auteur Inconnu", "Noëmie Lucas"], "producedDate_s" => "2025-01-01" },
+      { "halId_s" => "hal-2", "authFullName_s" => ["Auteur Inconnu"], "producedDate_s" => "2025-01-01" }
+    ]
+
+    result, metrics = PublicationStatus.add_missing_snapshots({}, documents, registry)
+
+    assert_equal ["hal-1"], result.keys
+    assert_equal ["Noëmie Lucas"], result["hal-1"]["authors"].map { |author| author["name"] }
+    assert_equal ["hal-2"], metrics["without_member"]
+    assert_equal 1, metrics["processed"]
+  end
+
+  def test_teachers_without_idhal_are_searched_by_exact_name
+    query = PublicationStatus.hal_query([{ "name" => "Philippe Pons", "idhal" => "" }])
+
+    assert_equal 'authFullName_s:("Philippe Pons")', query
   end
 
   def test_seed_merges_team_and_alumni_roles_and_keeps_known_name_aliases
@@ -134,7 +160,7 @@ class PublicationStatusTest < Minitest::Test
     }
     entry, = PublicationStatus.snapshot_entry(document, registry)
 
-    assert_equal ["thais-raffray", nil], entry["authors"].map { |author| author["person"] }
+    assert_equal ["thais-raffray"], entry["authors"].map { |author| author["person"] }
     assert_equal ["student"], entry["statuses"]
   end
 end

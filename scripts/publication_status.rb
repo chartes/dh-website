@@ -78,6 +78,8 @@ module PublicationStatus
     "(#{author} AND producedDate_tdate:[#{from} TO *] NOT docType_s:MEM)"
   end
 
+  # Les enseignants sans idHAL sont cherchés par leur nom exact (`authFullName_s`) :
+  # `authFullName_t` renvoie aussi les noms approchants (« Jean-Philippe Pons »).
   def self.hal_query(teachers, members = [])
     ids = teachers.map do |person|
       person["idhal"] unless person["idhal"].empty?
@@ -87,7 +89,7 @@ module PublicationStatus
     end.compact
     clauses = []
     clauses << "authIdHal_s:(#{ids.map { |id| %("#{escape_solr(id)}") }.join(' OR ')})" unless ids.empty?
-    clauses << "authFullName_t:(#{names.map { |name| %("#{escape_solr(name)}") }.join(' OR ')})" unless names.empty?
+    clauses << "authFullName_s:(#{names.map { |name| %("#{escape_solr(name)}") }.join(' OR ')})" unless names.empty?
     raise "Aucun profil d’équipe master_teacher trouvé" if clauses.empty?
 
     clauses.concat(members.map { |member| member_clause(member) })
@@ -227,27 +229,28 @@ module PublicationStatus
     triples.map { |triple| triple.split(FACET_SEPARATOR)[1].to_i }
   end
 
+  # Seules les personnes du registre sont enregistrées : les co-auteurs extérieurs
+  # s'affichent sur la page Publications directement depuis HAL.
   def self.snapshot_entry(document, registry)
     reference_date, fallback = publication_date(document)
     names = Array(document["authFullName_s"])
     ids = author_idhals(document, names.length)
     person_ids = author_person_ids(document, names.length)
-    unknown = []
     authors = names.each_with_index.map do |name, index|
       person = registry.match(name, ids[index], person_ids[index])
-      unknown << name unless person
+      next unless person
+
       {
         "name" => name,
-        "person" => person && person["id"],
+        "person" => person["id"],
         "status" => reference_date ? registry.statuses(person, reference_date) : []
       }
-    end
+    end.compact
     statuses = authors.flat_map { |author| author["status"] }.uniq.sort
 
     [
       { "authors" => authors, "statuses" => statuses },
       {
-        "unknown_authors" => unknown,
         "date_fallback" => fallback && reference_date,
         "date_missing" => fallback && reference_date.nil?
       }
@@ -256,16 +259,20 @@ module PublicationStatus
 
   def self.add_missing_snapshots(existing, documents, registry)
     result = existing.dup
-    metrics = { "processed" => 0, "unknown_authors" => [], "date_fallbacks" => [], "date_missing" => [] }
+    metrics = { "processed" => 0, "without_member" => [], "date_fallbacks" => [], "date_missing" => [] }
 
     documents.each do |document|
       id = base_hal_id(document)
       next if result.key?(id)
 
       entry, detail = snapshot_entry(document, registry)
+      if entry["authors"].empty?
+        metrics["without_member"] << id
+        next
+      end
+
       result[id] = entry
       metrics["processed"] += 1
-      metrics["unknown_authors"].concat(detail["unknown_authors"])
       metrics["date_fallbacks"] << id if detail["date_fallback"]
       metrics["date_missing"] << id if detail["date_missing"]
     end
